@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bilan et objectifs · @carolinesophrologie</title>
+<meta name="description" content="Questionnaire de fin d'année : bilan, objectifs et aperçu personnalisé.">
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+<style id="st">:root{--bg:#FFF6EE;--card:#fff;--ink:#1E1B4B;--mut:#5B5878;--blue:#2B3DF5;--on-blue:#FFF6EE;--g:#CDEBD3;--p:#FFE0E7;--a:#FFD9C7;--line:#E4DCEF;--warn:#B3261E;--pill:#FFC8D4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16143A;--card:#211F4D;--ink:#F4EFFA;--mut:#B8B4D6;--blue:#8E9BFF;--on-blue:#16143A;--g:#1F4B35;--p:#4A2A3E;--a:#4D3326;--line:#383566;--warn:#FF9A93;--pill:#FFC8D4}}
+:root[data-theme="dark"]{--bg:#16143A;--card:#211F4D;--ink:#F4EFFA;--mut:#B8B4D6;--blue:#8E9BFF;--on-blue:#16143A;--g:#1F4B35;--p:#4A2A3E;--a:#4D3326;--line:#383566;--warn:#FF9A93;--pill:#FFC8D4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:17px;line-height:1.5;padding-block:24px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap,main{max-width:640px;margin:0 auto}
+h1,h2,h3{font-family:'Outfit','Poppins',system-ui,sans-serif;color:var(--blue);line-height:1.15;margin:0}
+h1{font-size:clamp(30px,7vw,40px);font-weight:700;margin:4px 0 14px}
+h2{font-size:26px;margin:30px 0 12px}
+h3{font-size:20px;margin:0 0 6px;font-weight:600}
+h3 small{font-family:'DM Sans',sans-serif;font-size:13px;background:var(--pill);color:#1E1B4B;border-radius:99px;padding:2px 10px;margin-left:6px;vertical-align:middle}
+p{margin:0 0 12px}
+.kick{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0}
+.lead{font-size:18px}.q{font-weight:700;margin:22px 0 10px}.mut{color:var(--mut);font-size:15px}
+.prog{height:8px;background:var(--line);border-radius:99px;margin-bottom:18px;overflow:hidden}.prog i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .3s}
+.f{display:block;margin:14px 0}.f span{display:block;font-weight:700;margin-bottom:6px}
+input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+textarea{resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:99px;padding:9px 14px;cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--on-blue);font-weight:700}
+.row{background:var(--card);border-radius:20px;padding:14px 16px;margin:10px 0}.row p{margin:0 0 10px;font-weight:600}
+.sc{display:flex;gap:8px}.sc button{flex:1;font:inherit;font-weight:700;min-height:46px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.sc button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+.card{background:var(--card);border-radius:24px;padding:18px 20px;margin:12px 0;border:1px solid var(--line)}
+.card p,.card ol{margin:0 0 6px}.card ol{padding-left:22px}.card li{margin:4px 0}
+.cg{background:var(--g);border-color:transparent}.cp{background:var(--p);border-color:transparent}.ca{background:var(--a);border-color:transparent}
+.cg,.cp,.ca{color:var(--ink)}
+.cb{background:var(--card);border:2px solid var(--blue)}.cb small{font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.cbk{background:var(--blue);color:var(--on-blue);border:0}.cbk h2,.cbk h3{color:var(--on-blue);margin-top:0}.cbk .mut{color:var(--on-blue);opacity:.85}
+.cbk textarea{background:var(--bg);color:var(--ink);font-size:13px;word-break:break-all}.cbk .f span{color:var(--on-blue)}.cbk .warn{color:#FFC8D4}
+.opts{display:grid;gap:8px;margin:10px 0}.opt{font:inherit;text-align:left;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:11px 14px;cursor:pointer;min-height:44px}
+.opt[aria-pressed=true]{border-color:var(--blue);background:var(--g);font-weight:700}
+.nav{display:flex;gap:12px;justify-content:space-between;align-items:center;margin:22px 0 8px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;background:var(--blue);color:var(--on-blue);border:2px solid var(--blue);border-radius:99px;padding:13px 24px;cursor:pointer;text-decoration:none;min-height:48px;display:inline-flex;align-items:center}
+.btn.ghost{background:transparent;color:var(--blue)}.cbk .btn{background:var(--bg);color:var(--blue);border-color:var(--bg)}.cbk .btn.ghost{background:transparent;color:var(--on-blue);border-color:var(--on-blue)}
+.lnk{font:inherit;background:none;border:0;color:var(--blue);text-decoration:underline;padding:8px 0;cursor:pointer}
+.warn{color:var(--warn);font-weight:700;min-height:1.4em;margin:6px 0}
+.ul{padding-left:20px;margin:10px 0}.ul li{margin:6px 0}
+.viz{display:block;width:100%;height:auto;border-radius:24px;margin:14px 0;border:1px solid var(--line)}
+.rh{background:var(--g);border-radius:28px;padding:22px;margin-bottom:8px}.rh small{font-weight:700;letter-spacing:.12em;color:#1E1B4B}.rh h1{color:#2B3DF5}.big{font-size:20px;font-weight:700;color:#1E1B4B;margin:0}
+.bars{margin:10px 0}.br{display:grid;grid-template-columns:150px 1fr 40px;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.br i{display:block;height:10px;background:var(--line);border-radius:99px;overflow:hidden}.br b{display:block;height:100%;background:var(--blue)}.br em{font-style:normal;color:var(--mut);text-align:right}
+.note{background:var(--p);color:var(--ink);border-radius:20px;padding:16px 18px}
+.recap section{margin-bottom:8px}
+@media (max-width:420px){.br{grid-template-columns:110px 1fr 36px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.prog i{transition:none}}
+.it{margin:10px 0}.it b{display:block}.it span{display:block}
+.hrow{border-top:1px solid var(--line);padding:12px 0}.hrow:first-child{border-top:0}.chk{display:inline-flex;gap:8px;align-items:center;margin:8px 0;font-weight:600}.hnote{margin:4px 0 6px;padding:8px 12px}.btn.sm{padding:8px 16px;min-height:40px;font-size:15px}#hlist{max-height:420px;overflow:auto}summary.lnk{cursor:pointer;margin-top:10px;display:inline-block}
+</style>
+<main id="app"></main>
+<script>const MODE="quiz";
+'use strict';
+/* ===== Réglages à modifier ici ===== */
+const CFG={year:2026,handle:'@carolinesophrologie',ig:'https://www.instagram.com/carolinesophrologie/',
+ kw:{bilan:'BILAN',explorer:'EXPLORER',naturo:'NATURO'},prixExplorer:'Tarif de lancement : 80 € pour les premières personnes testeuses, puis 110 €.'};
+const C={blue:'#2B3DF5',g1:'#8FD3A4',g2:'#CDEBD3',p1:'#FFC8D4',p2:'#FFE0E7',a1:'#FFD9C7',a2:'#FF9E7A',cream:'#FFF6EE',ink:'#1E1B4B'};
+/* ===== Données ===== */
+const AX=[
+ {k:'energie',n:'Énergie',s:"J'ai eu l'énergie dont j'avais besoin"},
+ {k:'sommeil',n:'Sommeil',s:"J'ai bien dormi, la plupart du temps"},
+ {k:'digestion',n:'Digestion',s:"Ma digestion et mon alimentation ont été confortables"},
+ {k:'calme',n:'Calme',s:"J'ai su garder mon calme face à la charge mentale"},
+ {k:'emotions',n:'Émotions',s:"J'ai pu accueillir mes émotions sans être submergé"},
+ {k:'relations',n:'Relations',s:"Mes relations m'ont apporté du soutien"},
+ {k:'sens',n:'Sens',s:"J'ai senti du sens dans ce que je faisais"},
+ {k:'soi',n:'Temps pour moi',s:"J'ai pris du temps pour moi, régulièrement"}];
+const AXL=['Énergie','Sommeil','Digestion et alimentation','Calme intérieur','Équilibre émotionnel','Relations','Sens et projets','Temps pour soi'];
+const BODY=['Épaules et nuque','Mâchoire','Ventre','Dos','Respiration (poitrine)','Tête (pression, migraines)','Aucune zone en particulier'];
+const NAT=['Coups de fatigue en journée','Difficulté à m\'endormir','Réveils la nuit','Ballonnements ou inconfort digestif','Envies de sucre','Repas sautés ou avalés vite','Beaucoup de café ou de stimulants','Rhumes ou fatigue qui s\'enchaînent'];
+const EMO=['Fatigue','Anxiété','Colère','Tristesse','Joie','Culpabilité','Solitude','Fierté'];
+const EMSG=['Elle dit que le rythme ne tient plus. Elle demande du repos réel.','Elle te protège, parfois trop. Que cherche-t-elle à préserver ?','Elle signale une limite franchie ou un besoin non entendu. Que dois-tu poser ?','Elle marque une perte ou un besoin de douceur. Elle demande du temps.','Elle montre ce qui est juste pour toi. À protéger et à refaire.','Elle signale un écart avec tes valeurs. À regarder avec bienveillance, sans te condamner.','Elle parle d\'un besoin de lien. Qui pourrais-tu rejoindre ?','Elle montre ce qui compte pour toi. Prends le temps de la savourer.'];
+const HELPS=['Marcher, la nature','Respirer, la sophro','Bouger, le sport','Un sommeil régulier','Des repas posés','Mes proches','Créer, écrire','Du temps seul(e)','Un accompagnement','Mes animaux'];
+const NEVER=['La surcharge de travail','Dire oui par peur de décevoir','Me comparer aux autres','Le perfectionnisme','Les ruminations du soir','Les écrans et les notifications','Les relations qui épuisent','Attendre d\'être à bout pour me reposer'];
+const FN=['Je ressens les choses très intensément','Mon mental tourne beaucoup, mille idées à la fois','Je me sens parfois en décalage avec les autres','J\'ai besoin de sens, le superficiel m\'ennuie vite'];
+const MORE=["Repos","Douceur envers moi","Joie et légèreté","Nature et dehors","Mouvement","Moments avec mes proches","Créativité","Temps seul(e)","Clarté et organisation","Audace","Spontanéité","Calme"];
+const LESS=["Précipitation","Charge mentale","Écrans","Culpabilité","Comparaison","Obligations subies","Grignotage et sucre","Ruminations","Relations qui épuisent","Perfectionnisme","Sollicitations","Désordre"];
+const VAL=["Liberté","Sécurité","Famille","Créativité","Santé","Authenticité","Apprentissage","Sérénité","Aventure","Contribution","Reconnaissance","Équilibre"];
+const DRAIN=["Le travail","Les écrans","Les imprévus","Les conflits avec des proches","Le manque de sommeil","Les décisions à prendre","Les obligations","La solitude"];
+const DRAINTIP=["Pose une frontière nette en fin de journée : un rituel de sortie (3 respirations, 5 minutes de marche).","Choisis 2 plages sans écran par jour, même courtes, et coupe les notifications non essentielles.","Garde un créneau tampon chaque jour : 20 minutes non planifiées absorbent beaucoup d'imprévus.","Prépare une phrase pour poser ta limite avec douceur, et choisis le bon moment pour en parler.","Le sommeil passe en priorité : heure de coucher stable, écrans coupés 30 minutes avant.","Réduis les petites décisions : repas simples récurrents, tenue prête, une priorité du jour.","Trie tes obligations : garder, réduire, arrêter. Une obligation de moins ce mois-ci.","Un lien par semaine : un appel, un café, un message. Même court, ça compte."];
+const TM=['5 minutes par jour','10 minutes par jour','20 minutes par jour'];
+const STY=['La respiration','L\'écriture','Le mouvement','La détente et l\'imagerie'];
+const OB=['Le manque de temps','Ma motivation qui retombe','Les oublis','La fatigue','L\'entourage','Le perfectionnisme'];
+const ACC=['Mieux comprendre mon fonctionnement (HPI, neuroatypie)','Retrouver de l\'énergie et un meilleur équilibre alimentaire','Apaiser mon stress et mes émotions','Poser mes objectifs et passer à l\'action','Rien pour l\'instant, je veux juste mon bilan'];
+const GEST=[
+ ['10 minutes de marche dehors chaque matin','Une pause de 5 minutes sans écran en milieu d\'après-midi','Un créneau « rien de prévu » par semaine','Un coucher plus tôt, 2 soirs par semaine'],
+ ['Écrans coupés 30 minutes avant le coucher','Une heure de coucher fixe, 4 soirs par semaine','3 respirations lentes au lit chaque soir','Dernier café avant 14 h'],
+ ['1 repas par jour pris assis, sans écran','Mâcher lentement les 5 premières bouchées','Un légume à chaque repas, 5 jours par semaine','Un petit-déjeuner avec des protéines, 4 jours par semaine'],
+ ['3 respirations avant de répondre à un message','Vider ma tête sur papier 5 minutes chaque soir','Une pause respiration à heure fixe, le midi','Une tâche de moins dans ma journée'],
+ ['Nommer mon émotion à voix haute, une fois par jour','Scanner mon corps 2 minutes chaque soir','Écrire 3 lignes sur ma journée, 3 soirs par semaine','Parler d\'une émotion à quelqu\'un chaque semaine'],
+ ['Appeler une personne chère chaque semaine','Dire non à une sollicitation par mois','Un moment sans téléphone avec mes proches chaque semaine','Dire un merci sincère chaque jour'],
+ ['Choisir ma priorité du jour chaque matin','Un point « sens » par mois : ce qui me plaît, ce qui m\'épuise','Retirer une tâche qui n\'a plus de sens','Un petit projet pour moi, 30 minutes par semaine'],
+ ['Un rendez-vous avec moi, 30 minutes chaque semaine','15 minutes pour moi avant que la maison se réveille','Une activité plaisir sans objectif chaque semaine','Une soirée par semaine bloquée dans mon agenda']];
+const READ={
+ energie:['Ton énergie a beaucoup donné cette année. Elle demande du repos réel, pas seulement des pauses de façade.','Ton énergie a oscillé. Repère ce qui la recharge et ce qui la vide.','Ton énergie a été au rendez-vous. Note ce qui l\'a soutenue pour le refaire.'],
+ sommeil:['Le sommeil est un signal fort : il reflète souvent la charge de la journée. Il passe en priorité.','Un sommeil correct mais fragile. Quelques repères de soir peuvent le stabiliser.','Ton sommeil est un vrai point d\'appui. Protège ton rythme.'],
+ digestion:['Ton ventre a peut-être porté ton stress. Une alimentation plus posée l\'aide souvent à se calmer.','Digestion et alimentation à ajuster sur quelques points précis.','Ton alimentation et ta digestion ont été un appui. Garde ces repères.'],
+ calme:['La charge mentale a pesé lourd. Alléger et respirer sera plus efficace que tenir bon.','Tu as tenu, avec des hauts et des bas. Repère les moments où ça déborde.','Tu as su garder ton calme. Ce que tu fais fonctionne : garde-le.'],
+ emotions:['Tes émotions ont demandé beaucoup de place. Les nommer est un premier pas.','Entre accueil et débordement : repère ce qui fait basculer.','Tu accueilles bien tes émotions. Elles te donnent des informations fiables.'],
+ relations:['Tes relations ont manqué de soutien. Qui pourrais-tu rejoindre en premier ?','Des liens qui nourrissent, d\'autres qui coûtent. Fais le tri avec douceur.','Tes relations sont un vrai appui. Prends soin d\'elles.'],
+ sens:['Le sens a manqué. C\'est souvent un signal pour changer une chose précise, pas tout.','Tu as du sens par moments. Cherche ce qui le fait apparaître.','Tu avances avec du sens. Précieux : protège-le.'],
+ soi:['Le temps pour toi a été rare. Même 15 minutes régulières changent beaucoup.','Du temps pour toi, mais de façon irrégulière. Mets-le dans ton agenda.','Tu prends soin de toi. Continue, c\'est ce qui rend le reste possible.']};
+const SOPHRO=[
+ {t:'Respiration 5 – 7',min:3,ax:[3,4,1],zones:[4],st:0,steps:['Installe-toi, une main sur le ventre, les épaules relâchées.','Inspire par le nez en comptant 5.','Expire doucement par la bouche en comptant 7, plus longtemps que l\'inspiration.','Répète pendant 3 minutes. Tu peux suivre le flocon de ma vidéo de respiration.']},
+ {t:'Scan corporel express',min:5,ax:[4,3,7],zones:[],st:3,steps:['Ferme les yeux, 3 respirations lentes.','Parcours ton corps de haut en bas : front, mâchoire, épaules, ventre, jambes.','À chaque zone, observe : tendue ou détendue ? Sans rien changer.','Sur la zone la plus tendue, envoie 3 longues expirations.','Ouvre les yeux et étire-toi.']},
+ {t:'Détente des épaules et de la mâchoire',min:4,ax:[3,0],zones:[0,1,5],st:2,steps:['Inspire en montant les épaules vers les oreilles.','Expire en les laissant tomber d\'un coup, bouche entrouverte.','Fais 3 cercles d\'épaules vers l\'arrière.','Desserre la mâchoire : langue détendue, dents légèrement écartées.','Répète 4 fois.']},
+ {t:'La main sur le ventre',min:5,ax:[2,3,4],zones:[2],st:0,steps:['Assieds-toi ou allonge-toi, une main sur le ventre.','Inspire en gonflant doucement le ventre sous la main.','Expire en le laissant se creuser, sans forcer.','Reste 10 respirations. Idéal avant un repas pour ralentir.']},
+ {t:'Ancrage 5 – 4 – 3 – 2 – 1',min:3,ax:[3,4],zones:[5],st:3,steps:['Repère 5 choses que tu vois.','4 choses que tu touches.','3 sons que tu entends.','2 odeurs.','1 goût, ou une grande inspiration.']},
+ {t:'Le lieu refuge',min:10,ax:[1,7,4],zones:[],st:3,steps:['Ferme les yeux et choisis un lieu où tu te sens en sécurité.','Observe les détails : lumière, sons, odeurs, température.','Installe-toi dedans et laisse ton corps s\'y poser.','Associe un mot à ce lieu pour le retrouver vite.','Reviens doucement en bougeant les doigts.']},
+ {t:'La descente du soir',min:5,ax:[1],zones:[],st:0,steps:['Au lit, lumière éteinte, expire profondément 3 fois.','Contracte les pieds 5 secondes, relâche. Monte : mollets, cuisses, ventre, épaules, visage.','Compte tes expirations de 10 à 1.','Si ton mental s\'agite, reviens simplement au souffle.']},
+ {t:'Auto-massage et étirement',min:5,ax:[0,2,3],zones:[0,3],st:2,steps:['Masse la nuque et les trapèzes avec la pulpe des doigts, 1 minute.','Penche la tête sur le côté, main sur l\'oreille, 3 respirations par côté.','Étire les bras au-dessus de la tête, puis laisse-les retomber.','Termine par 3 respirations ventrales.']},
+ {t:'Le sas de transition',min:3,ax:[3,5,7],zones:[],st:0,steps:['Avant de passer d\'un moment à un autre, arrête-toi pour 3 respirations.','Dépose mentalement ce que tu laisses derrière toi.','Pose une intention pour la suite : calme, écoute, légèreté.']},
+ {t:'Trois lignes pour déposer',min:5,ax:[4,3,6],zones:[],st:1,steps:['Prends un carnet, 5 minutes.','Écris : ce qui a été dur, ce qui a été doux, ce que je laisse ici.','Relis la dernière ligne à voix haute, puis ferme le carnet.']}];
+const COACH=[
+ {t:'Le pas de 2 minutes',ob:[0,1,3],ax:[0,7],nj:[],steps:['Prends le geste que tu as choisi.','Réduis-le à une version de 2 minutes.','Ne fais que celle-là pendant une semaine.','Augmente ensuite, seulement si tu en as envie.']},
+ {t:'Le plan « Si… alors… »',ob:[2,1],ax:[],nj:[],steps:['Choisis un déclencheur : « Quand je me brosse les dents… ».','Associe ton geste : « …je fais 3 respirations. »','Écris la phrase sur un post-it.','Garde-la 3 semaines.']},
+ {t:'Le non élégant',ob:[4],ax:[5,3],nj:[1],steps:['Repère une sollicitation du mois à refuser.','Prépare ta phrase : « Merci d\'y avoir pensé, je ne peux pas, mais… ».','Dis-la à voix haute, devant un miroir.','Note comment tu te sens après.']},
+ {t:'Le tri des engagements',ob:[0,3],ax:[3,6,7],nj:[0,7],steps:['Liste tes engagements en cours.','Colore-les : garder, réduire, arrêter.','Choisis-en un à arrêter ce mois-ci.','Prévois comment l\'annoncer.']},
+ {t:'La revue du dimanche',ob:[2,5],ax:[6,7],nj:[4],steps:['Chaque dimanche, 10 minutes avec un carnet.','Note une victoire, une difficulté, un ajustement.','Choisis ta priorité de la semaine.','Planifie tes gestes dans l\'agenda.']},
+ {t:'Les alliés',ob:[4,1],ax:[5],nj:[6],steps:['Écris le nom d\'une personne qui peut te soutenir.','Dis-lui ton objectif en une phrase.','Fixez un point d\'étape par mois.']},
+ {t:'La lettre du 31 décembre',ob:[1,5],ax:[6],nj:[],steps:['Imagine le 31 décembre prochain.','Écris-toi une lettre : ce que tu as accompli, ce qui t\'a surpris.','Garde-la dans ton agenda et relis-la chaque trimestre.']},
+ {t:'Le filtre de la comparaison',ob:[5],ax:[4,6],nj:[2,3],steps:['Repère les moments où tu te compares.','Demande-toi : de quoi ai-je envie, au fond ?','Transforme-le en une action pour toi cette semaine.']},
+ {t:'Le test du dimanche soir',ob:[5,3],ax:[3,6],nj:[4,5],steps:['Repère ce qui te serre le ventre le dimanche soir.','Pour chaque élément : changer, réduire ou accepter ?','Choisis une action sur ce que tu peux changer.']}];
+const NATP=[
+ {t:'Poser les repas',nt:[5,3],ax:[2],x:'Mange assis, sans écran, et mâche lentement : la digestion commence dans la bouche. Commence par 1 repas par jour.'},
+ {t:'Stabiliser l\'énergie',nt:[0,4],ax:[0],x:'Un petit-déjeuner avec des protéines (œufs, yaourt nature, oléagineux) et des repas réguliers aident à limiter les coups de fatigue et les envies de sucre.'},
+ {t:'Faire le point sur la caféine',nt:[6,1],ax:[1,3],x:'Décaler le dernier café avant 14 h et alterner avec une boisson chaude sans caféine peut apaiser le sommeil et la nervosité.'},
+ {t:'Lumière et régularité',nt:[1,2],ax:[1,0],x:'Prends la lumière du jour dans l\'heure qui suit le réveil et garde des horaires de coucher proches d\'un jour à l\'autre pour caler ton horloge interne.'},
+ {t:'Un soir plus doux',nt:[2,1],ax:[1],x:'Dîner léger et pas trop tard, écrans coupés 30 minutes avant le coucher, infusion chaude : un rituel simple pour faciliter l\'endormissement. Demande conseil si tu es enceinte ou sous traitement.'},
+ {t:'Les aliments riches en magnésium',nt:[0],ax:[3,0],x:'Légumes verts, légumineuses, oléagineux, céréales complètes, chocolat noir : des aliments souvent utiles quand le stress est élevé.'},
+ {t:'Fibres et hydratation',nt:[3],ax:[2],x:'Des légumes à chaque repas, des fruits entiers et de l\'eau tout au long de la journée : un socle simple pour le confort digestif.'},
+ {t:'Soutenir l\'immunité en douceur',nt:[7],ax:[0,1],x:'Un sommeil suffisant, des légumes colorés, la lumière du jour et du mouvement doux : les bases à poser avant toute autre piste.'},
+ {t:'Bouger après le repas',nt:[3],ax:[2,0],x:'Dix minutes de marche après le repas aident la digestion et l\'énergie de l\'après-midi.'}];
+/* ===== Outils ===== */
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bit=(m,i)=>((m>>i)&1)===1;
+const sel=(m,arr)=>arr.filter((_,i)=>bit(m,i));
+const cnt=m=>{let c=0;while(m){c+=m&1;m>>=1}return c};
+const lim=(s,n)=>String(s||'').replace(/\s+/g,' ').trim().slice(0,n);
+function newData(){return{per:0,n:'',w:'',pr:'',tr:'',r:[0,0,0,0,0,0,0,0],bd:0,nt:0,em:0,ok:0,nj:0,fn:[0,0,0,0],njt:'',pri:[],gm:{},tm:-1,st:-1,ob:-1,w27:'',ok27:'',ac:0,more:0,less:0,val:0,drain:0,kp:'',lc:'',tgm:{}}}
+function labels(d){return d.per===1?{past:'mes 12 derniers mois',next:'les 12 prochains mois',pk:'12 DERNIERS MOIS',nk:'12 PROCHAINS MOIS',pt:'Mes 12 derniers mois',nt:'Mes 12 prochains mois'}:{past:String(CFG.year),next:String(CFG.year+1),pk:String(CFG.year),nk:String(CFG.year+1),pt:'Mon année '+CFG.year,nt:'Mes objectifs '+(CFG.year+1)}}
+function finalize(d){const pri=d.pri.slice(0,3);return{...d,pri,tg:pri.map(a=>d.tgm[a]||Math.min(5,d.r[a]+2)),ge:pri.map(a=>(d.gm[a]||[-2,''])[0]),get:pri.map(a=>(d.gm[a]||[-2,''])[1])}}
+function gesteOf(d,i){const a=d.pri[i];const g=d.ge[i];return g>=0?GEST[a][g]:(d.get[i]||'')}
+function analyse(d){
+ const idx=d.r.map((v,i)=>({i,v}));
+ const hi=[...idx].sort((a,b)=>b.v-a.v||a.i-b.i).slice(0,2);
+ const lo=[...idx].sort((a,b)=>a.v-b.v||a.i-b.i).slice(0,2);
+ const fnS=d.fn.reduce((a,b)=>a+b,0);
+ const natN=cnt(d.nt);
+ const gaps=d.pri.map((a,i)=>({a,cur:d.r[a],tg:(d.tg&&d.tg[i])||Math.min(5,d.r[a]+2)})).map(g=>({...g,gap:g.tg-g.cur})).sort((x,y)=>y.gap-x.gap);
+ return{hi,lo,fnS,natN,gaps,
+  cta:{explorer:bit(d.ac,0)||fnS>=14,naturo:bit(d.ac,1)||natN>=2||d.r[2]<=2||d.r[0]<=2,sophro:bit(d.ac,2)||d.r[3]<=2||d.r[4]<=2,coaching:bit(d.ac,3)}}}
+function pickSophro(d){
+ const maxMin=[5,10,20][d.tm]||20;
+ return SOPHRO.map(e=>{let s=0;e.ax.forEach(a=>{s+=d.r[a]<=2?2:d.r[a]===3?1:0;if(d.pri.includes(a))s+=2});
+  e.zones.forEach(z=>{if(bit(d.bd,z))s+=2});if(e.st===d.st)s+=2;if(e.min>maxMin)s-=100;return{e,s}}).sort((a,b)=>b.s-a.s).slice(0,3).map(x=>x.e)}
+function pickCoach(d){
+ return COACH.map(e=>{let s=0;if(e.ob.includes(d.ob))s+=3;e.ax.forEach(a=>{if(d.pri.includes(a))s+=2});e.nj.forEach(n=>{if(bit(d.nj,n))s+=2});return{e,s}}).sort((a,b)=>b.s-a.s).slice(0,3).map(x=>x.e)}
+function pickNat(d){
+ return NATP.map(e=>{let s=0;e.nt.forEach(n=>{if(bit(d.nt,n))s+=2});e.ax.forEach(a=>{s+=d.r[a]<=2?2:d.r[a]===3?1:0;if(d.pri.includes(a))s+=1});return{e,s}}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,4).map(x=>x.e)}
+/* ===== Code ===== */
+function pack(d){return[2,d.per,lim(d.n,24),lim(d.w,32),lim(d.pr,110),lim(d.tr,110),d.r.join(''),d.bd,d.nt,d.em,d.ok,d.nj,d.fn.join(''),lim(d.njt,90),d.pri.join(''),d.ge.join(','),d.get.map(t=>lim(t,70)),d.tm,d.st,d.ob,lim(d.w27,32),lim(d.ok27,130),d.ac,d.more,d.less,d.val,d.drain,lim(d.kp,70),lim(d.lc,70),d.tg.join('')]}
+function unpack(a){if(!Array.isArray(a)||a[0]!==2||a.length<30)throw new Error('format');
+ const d=newData();d.per=+a[1]||0;d.n=String(a[2]);d.w=String(a[3]);d.pr=String(a[4]);d.tr=String(a[5]);d.r=String(a[6]).split('').map(Number);d.bd=+a[7];d.nt=+a[8];d.em=+a[9];d.ok=+a[10];d.nj=+a[11];d.fn=String(a[12]).split('').map(Number);d.njt=String(a[13]);d.pri=String(a[14]).split('').filter(x=>x!=='').map(Number);d.ge=String(a[15]).split(',').filter(x=>x!=='').map(Number);d.get=a[16].map(String);d.tm=+a[17];d.st=+a[18];d.ob=+a[19];d.w27=String(a[20]);d.ok27=String(a[21]);d.ac=+a[22];d.more=+a[23];d.less=+a[24];d.val=+a[25];d.drain=+a[26];d.kp=String(a[27]);d.lc=String(a[28]);d.tg=String(a[29]).split('').map(Number);
+ if(d.r.length!==8||d.r.some(v=>!(v>=1&&v<=5))||d.fn.length!==4||d.pri.some(v=>!(v>=0&&v<8)))throw new Error('format');return d}
+const b64e=u=>{let s='';u.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const b64d=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+const chk=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h.toString(36).padStart(4,'0').slice(-4)};
+async function stream(u,Ctor){const s=new Ctor('deflate-raw');const w=s.writable.getWriter();w.write(u);w.close();return new Uint8Array(await new Response(s.readable).arrayBuffer())}
+async function encode(d){const json=JSON.stringify(pack(d));const raw=new TextEncoder().encode(json);
+ let tag='B',body=raw;if(window.CompressionStream){try{body=await stream(raw,CompressionStream);tag='C'}catch(e){body=raw}}
+ return 'BIL2'+tag+'.'+b64e(body)+'.'+chk(json)}
+async function decode(txt){const m=String(txt).replace(/\s+/g,'').match(/BIL2([BC])\.([A-Za-z0-9_-]+)\.([0-9a-z]{4})/);
+ if(!m)throw new Error('Je ne trouve pas de code valide. Copie-le en entier, de « BIL2 » jusqu\'au dernier caractère.');
+ const bad='Le code semble incomplet ou modifié. Demande-le à nouveau.';let json;
+ try{let u=b64d(m[2]);if(m[1]==='C'){if(!window.DecompressionStream)throw new Error('Ce navigateur ne sait pas lire ce code.');u=await stream(u,DecompressionStream)}json=new TextDecoder().decode(u)}catch(e){if(/navigateur/.test(e.message))throw e;throw new Error(bad)}
+ if(chk(json)!==m[3])throw new Error(bad);
+ let d;try{d=unpack(JSON.parse(json))}catch(e){throw new Error(bad)}d.gm={};d.pri.forEach((a,i)=>{d.gm[a]=[d.ge[i],d.get[i]||'']});if(d.tg.length!==d.pri.length)d.tg=d.pri.map(a=>Math.min(5,d.r[a]+2));return d}
+/* ===== Visuels (canvas) ===== */
+const FD="'Outfit','Poppins','Segoe UI',sans-serif",FB="'DM Sans','Segoe UI',sans-serif";
+function cv(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function leaf(x,cx,cy,s,rot,col){x.save();x.translate(cx,cy);x.rotate(rot);x.scale(s/100,s/100);x.translate(-50,-50);x.beginPath();x.moveTo(50,4);x.bezierCurveTo(78,24,92,58,50,94);x.bezierCurveTo(8,58,22,24,50,4);x.closePath();x.fillStyle=col;x.fill();x.restore()}
+function wrapT(x,t,px,py,mw,lh,max){const w=String(t).split(' ');let l='',y=py,n=0;const out=[];
+ for(const k of w){const tt=l?l+' '+k:k;if(x.measureText(tt).width>mw&&l){out.push(l);l=k}else l=tt}if(l)out.push(l);
+ const lines=out.slice(0,max);if(out.length>max){let s=lines[max-1];while(x.measureText(s+'…').width>mw&&s.length)s=s.slice(0,-1);lines[max-1]=s+'…'}
+ lines.forEach((s,i)=>x.fillText(s,px,py+i*lh));return py+lines.length*lh}
+function lsp(x,v){if('letterSpacing' in x)x.letterSpacing=v}
+async function loadFonts(){try{await Promise.all(['700 40px Outfit','600 30px Outfit','400 28px "DM Sans"','700 28px "DM Sans"'].map(f=>document.fonts.load(f)))}catch(e){}}
+function radarPath(x,cx,cy,R,vals){x.beginPath();vals.forEach((v,i)=>{const a=-Math.PI/2+i*Math.PI/4,r=R*v;const px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;i?x.lineTo(px,py):x.moveTo(px,py)});x.closePath()}
+function drawBilan(d){const L=labels(d),a=analyse(d),c=cv(1080,1350),x=c.getContext('2d');
+ x.fillStyle=C.cream;x.fillRect(0,0,1080,1350);leaf(x,990,70,360,0.7,C.g1);leaf(x,70,1230,260,-0.5,C.p2);
+ x.textBaseline='alphabetic';x.fillStyle=C.blue;x.font='700 26px '+FB;lsp(x,'4px');x.fillText('MON ÉTAT DES LIEUX · '+L.pk,56,96);lsp(x,'0px');
+ x.font='700 74px '+FD;x.fillText(d.n?'Bilan de '+d.n:'Mon bilan',56,186);
+ x.fillStyle=C.ink;x.font='400 34px '+FB;if(d.w)wrapT(x,'Mon année en un mot : « '+d.w+' »',56,244,900,44,1);
+ const cx=540,cy=630,R=250;x.lineWidth=2;x.strokeStyle='#D9D2E8';
+ [0.2,0.4,0.6,0.8,1].forEach(k=>{radarPath(x,cx,cy,R,Array(8).fill(k));x.stroke()});
+ for(let i=0;i<8;i++){const ang=-Math.PI/2+i*Math.PI/4;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(ang)*R,cy+Math.sin(ang)*R);x.stroke()}
+ radarPath(x,cx,cy,R,d.r.map(v=>v/5));x.fillStyle='rgba(43,61,245,0.22)';x.fill();x.lineWidth=6;x.lineJoin='round';x.strokeStyle=C.blue;x.stroke();
+ d.r.forEach((v,i)=>{const ang=-Math.PI/2+i*Math.PI/4,r=R*v/5;x.beginPath();x.arc(cx+Math.cos(ang)*r,cy+Math.sin(ang)*r,10,0,7);x.fillStyle=C.a2;x.fill();x.lineWidth=3;x.strokeStyle='#fff';x.stroke()});
+ x.font='700 27px '+FB;x.fillStyle=C.ink;AX.forEach((ax,i)=>{const ang=-Math.PI/2+i*Math.PI/4,r=R+40;const px=cx+Math.cos(ang)*r,py=cy+Math.sin(ang)*r;const cs=Math.cos(ang);x.textAlign=Math.abs(cs)<0.2?'center':cs>0?'left':'right';x.fillText(ax.n,px+(Math.abs(cs)<0.2?0:cs>0?8:-8),py+(Math.sin(ang)>0.5?20:Math.sin(ang)<-0.5?-4:9))});
+ x.textAlign='left';
+ const box=(px,bg,t,rows)=>{x.fillStyle=bg;rr(x,px,1010,456,236,28);x.fill();x.fillStyle=C.blue;x.font='600 34px '+FD;x.fillText(t,px+30,1062);x.fillStyle=C.ink;x.font='400 29px '+FB;rows.forEach((r,i)=>x.fillText(r,px+30,1112+i*50))};
+ box(56,C.g2,'Ce qui me porte',a.hi.map(h=>AX[h.i].n+' · '+h.v+'/5'));
+ box(568,C.p2,'À soigner en priorité',a.lo.map(h=>AX[h.i].n+' · '+h.v+'/5'));
+ x.fillStyle=C.blue;x.font='600 27px '+FB;x.fillText(CFG.handle,56,1306);x.textAlign='right';x.fillText('Bilan sophro · naturo · coaching',1024,1306);x.textAlign='left';return c}
+function drawObj(d){const L=labels(d),c=cv(1080,1350),x=c.getContext('2d');
+ x.fillStyle=C.g2;x.fillRect(0,0,1080,1350);leaf(x,990,60,360,0.6,C.p1);leaf(x,50,1270,240,-0.5,C.a1);
+ x.fillStyle=C.blue;x.font='700 26px '+FB;lsp(x,'4px');x.fillText('MES OBJECTIFS · '+L.nk,56,92);lsp(x,'0px');
+ x.font='700 66px '+FD;wrapT(x,d.w27?'Mon mot : '+d.w27:'Où je vais',56,176,900,72,1);
+ x.fillStyle=C.ink;x.font='400 31px '+FB;x.fillText((d.n?d.n+' · ':'')+'aujourd\'hui, puis demain',56,226);
+ const tg=d.r.map((v,i)=>{const k=d.pri.indexOf(i);return k>=0?Math.max(v,(d.tg&&d.tg[k])||v):v});
+ const cx=540,cy=520,R=215;x.lineWidth=2;x.strokeStyle='rgba(30,27,75,0.18)';
+ [0.2,0.4,0.6,0.8,1].forEach(k=>{radarPath(x,cx,cy,R,Array(8).fill(k));x.stroke()});
+ for(let i=0;i<8;i++){const ang=-Math.PI/2+i*Math.PI/4;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(ang)*R,cy+Math.sin(ang)*R);x.stroke()}
+ radarPath(x,cx,cy,R,tg.map(v=>v/5));x.fillStyle='rgba(255,158,122,0.35)';x.fill();x.lineWidth=5;x.lineJoin='round';x.strokeStyle=C.a2;x.stroke();
+ radarPath(x,cx,cy,R,d.r.map(v=>v/5));x.fillStyle='rgba(43,61,245,0.18)';x.fill();x.lineWidth=5;x.strokeStyle=C.blue;x.stroke();
+ x.font='700 25px '+FB;x.fillStyle=C.ink;AX.forEach((ax,i)=>{const ang=-Math.PI/2+i*Math.PI/4,r=R+34,px=cx+Math.cos(ang)*r,py=cy+Math.sin(ang)*r,cs=Math.cos(ang);x.textAlign=Math.abs(cs)<0.2?'center':cs>0?'left':'right';x.fillText(ax.n,px+(Math.abs(cs)<0.2?0:cs>0?6:-6),py+(Math.sin(ang)>0.5?20:Math.sin(ang)<-0.5?-4:9))});x.textAlign='left';
+ x.font='700 25px '+FB;x.fillStyle=C.blue;x.fillText('● Aujourd\'hui',56,820);x.fillStyle='#E0603A';x.fillText('● Objectif '+L.nk,260,820);
+ d.pri.forEach((a,i)=>{const y=850+i*122,k=(d.tg&&d.tg[i])||Math.min(5,d.r[a]+2);x.fillStyle='#fff';rr(x,56,y,968,108,28);x.fill();x.fillStyle=[C.blue,C.a2,C.g1][i];rr(x,56,y,14,108,7);x.fill();
+  x.fillStyle=C.blue;x.font='600 31px '+FD;x.fillText(AXL[a],92,y+42);x.textAlign='right';x.fillStyle=C.ink;x.font='700 29px '+FB;x.fillText(d.r[a]+'/5  →  '+k+'/5',1000,y+42);x.textAlign='left';
+  x.fillStyle=C.ink;x.font='400 27px '+FB;wrapT(x,gesteOf(d,i)||'Un geste à choisir ensemble',92,y+80,900,34,1)});
+ x.fillStyle=C.blue;x.font='600 27px '+FB;x.fillText(CFG.handle,56,1316);x.textAlign='right';x.fillText('Bilan sophro · naturo · coaching',1024,1316);x.textAlign='left';return c}
+function drawPM(d){const L=labels(d),c=cv(1080,1350),x=c.getContext('2d');
+ x.fillStyle=C.p2;x.fillRect(0,0,1080,1350);leaf(x,1000,50,340,0.5,C.a1);leaf(x,40,1280,230,-0.4,C.g2);
+ x.fillStyle=C.blue;x.font='700 26px '+FB;lsp(x,'4px');x.fillText('MA BOUSSOLE · '+L.nk,56,92);lsp(x,'0px');
+ x.font='700 62px '+FD;x.fillText('Ce que je laisse, ce que j\'invite',56,172);
+ const vals=sel(d.val,VAL);let px=56;x.font='700 28px '+FB;if(vals.length){x.fillStyle=C.ink;x.fillText('Mes valeurs',56,232);px=56;vals.forEach(v=>{const w=x.measureText(v).width+40;x.fillStyle=C.blue;rr(x,px,250,w,52,26);x.fill();x.fillStyle=C.cream;x.fillText(v,px+20,286);px+=w+12})}
+ const less=sel(d.less,LESS).concat(sel(d.nj,NEVER)).slice(0,7),more=sel(d.more,MORE).slice(0,7);
+ const CH=Math.max(340,110+Math.max(less.length,more.length,1)*84);
+ const col=(px2,bg,t,items,mark)=>{x.fillStyle=bg;rr(x,px2,340,468,CH,32);x.fill();x.fillStyle=C.blue;x.font='600 36px '+FD;x.fillText(t,px2+30,396);let y=444;items.forEach(it=>{x.fillStyle=mark;x.font='700 29px '+FB;x.fillText(mark==='#E0603A'?'×':'+',px2+30,y);x.fillStyle=C.ink;x.font='400 29px '+FB;const ny=wrapT(x,it,px2+66,y,376,36,2);y=ny+14});if(!items.length){x.fillStyle=C.ink;x.font='italic 400 28px '+FB;x.fillText('À préciser ensemble',px2+30,y)}};
+ col(56,'#fff','Je veux moins de',less,'#E0603A');col(556,C.g2,'Je veux plus de',more,C.blue);
+ const by=340+CH+26;x.fillStyle=C.blue;rr(x,56,by,968,190,32);x.fill();x.fillStyle=C.p1;x.font='700 28px '+FB;x.fillText('Je garde',90,by+50);x.fillText('Je lâche',560,by+50);x.fillStyle=C.cream;x.font='400 29px '+FB;wrapT(x,d.kp||'Ce qui m\'a fait du bien',90,by+94,420,38,3);wrapT(x,d.lc||'Ce qui m\'a coûté trop cher',560,by+94,430,38,3);
+ const ey=by+216;if(ey<1240){x.fillStyle='#fff';rr(x,56,ey,968,Math.min(1250-ey,170),32);x.fill();x.fillStyle=C.blue;x.font='700 26px '+FB;x.fillText('MON ENGAGEMENT',90,ey+44);x.fillStyle=C.ink;x.font='400 29px '+FB;wrapT(x,engagement(d),90,ey+88,900,38,3)}
+ x.fillStyle=C.blue;x.font='600 27px '+FB;x.fillText(CFG.handle,56,1316);x.textAlign='right';x.fillText('Bilan sophro · naturo · coaching',1024,1316);x.textAlign='left';return c}
+
+
+const Q=s=>document.querySelector(s);
+const OBTIP=['Réduis chaque geste à sa version de 2 minutes et accroche-le à une habitude que tu as déjà.','Ne compte pas sur la motivation : prévois un déclencheur (« quand… alors… ») et une petite récompense.','Place un rappel visible : post-it, alarme, ou geste collé à une routine existante.','Commence par le sommeil et le repos : un objectif de moins vaut mieux qu\'un objectif abandonné.','Dis ton objectif à une personne alliée et prépare une phrase pour poser ta limite avec douceur.','Vise « suffisamment bien » : 3 fois sur 5 compte, et un jour manqué ne remet rien à zéro.'];
+const DISC='Ce bilan est un outil de réflexion et de bien-être. Il ne remplace ni un avis médical ni un suivi psychologique, et ne pose aucun diagnostic. Si une souffrance dure, parles-en à un professionnel de santé.';
+const NATDISC='Ce sont des pistes d\'hygiène de vie, pas des traitements ni des compléments. Demande conseil avant tout changement important d\'alimentation, en cas de grossesse, de traitement ou de problème de santé.';
+const lvl=v=>v<=2?0:v===3?1:2;
+const urlOf=c=>c.toDataURL('image/png');
+async function saveFile(name,data){try{const dl=null;if(!dl)return 'unavailable';await dl.save({filename:name,data});return 'ok'}catch(e){return (e&&e.code)||'error'}}
+function dataToBlob(u){const p=u.split(',');const m=p[0].match(/:(.*?);/)[1];const b=atob(p[1]);const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:m})}
+async function copyText(t,el){try{await navigator.clipboard.writeText(t);return true}catch(e){try{el.focus();el.select();return document.execCommand('copy')}catch(e2){return false}}}
+/* ===== Récap : blocs communs (page + PDF) ===== */
+const low1=t=>String(t||'').replace(/^./,m=>m.toLowerCase());
+function engagement(d){const g=d.pri.map((p,i)=>gesteOf(d,i)).filter(Boolean),v=sel(d.val,VAL).map(x=>x.toLowerCase());
+ let t=g.length?"Cette année, je m'engage à : "+low1(g[0])+(g[1]?", puis "+low1(g[1]):'')+'.':"Cette année, je m'engage à prendre soin de moi, un geste à la fois.";
+ if(v.length)t+=' Parce que '+v.join(', ')+(v.length>1?' comptent':' compte')+' pour moi.';return t}
+function recapBlocks(d){const L=labels(d),a=analyse(d),B=[];
+ const sp=pickSophro(d),co=pickCoach(d),na=pickNat(d),never=sel(d.nj,NEVER).concat(d.njt?[d.njt]:[]);
+ B.push({t:'hero',k:L.pk,title:d.n?'Le bilan de '+d.n:'Ton bilan',sub:d.w?'Mon année en un mot : « '+d.w+' »':''});
+ B.push({t:'h2',x:'1. Ton état des lieux'},{t:'img',k:'b',alt:'Toile d\'araignée de ton état des lieux'},{t:'bars'});
+ a.hi.forEach(h=>B.push({t:'card',c:'g',title:AXL[h.i]+' · '+h.v+'/5',body:READ[AX[h.i].k][lvl(h.v)]}));
+ a.lo.forEach(h=>B.push({t:'card',c:'p',title:AXL[h.i]+' · '+h.v+'/5',body:READ[AX[h.i].k][lvl(h.v)]}));
+ B.push({t:'h2',x:'2. Ton corps, tes émotions, ton énergie'});
+ if(sel(d.bd,BODY).length)B.push({t:'p',x:'Zones de tension : '+sel(d.bd,BODY).join(', ')+'.'});
+ sel(d.em,EMO).forEach(e=>B.push({t:'item',lead:e,rest:EMSG[EMO.indexOf(e)]}));
+ if(sel(d.ok,HELPS).length)B.push({t:'card',c:'g',title:'Ce qui te recharge',body:sel(d.ok,HELPS).join(', ')+'. À protéger et à refaire.'});
+ if(sel(d.drain,DRAIN).length){B.push({t:'card',c:'p',title:'Ce qui te vide',body:sel(d.drain,DRAIN).join(', ')+'.'});DRAIN.forEach((x,i)=>{if(bit(d.drain,i))B.push({t:'item',lead:x,rest:DRAINTIP[i]})})}
+ if(d.pr)B.push({t:'card',c:'g',title:'Ta fierté',body:'« '+d.pr+' »'});
+ if(d.tr)B.push({t:'card',c:'p',title:'Ce que tu as traversé',body:'« '+d.tr+' »'});
+ B.push({t:'p',x:'Un bilan n\'est pas un jugement : c\'est une photographie prise avec tendresse.',mut:1});
+ B.push({t:'h2',x:'3. Ta boussole'},{t:'img',k:'p',alt:'Ce que je laisse, ce que j\'invite'});
+ if(sel(d.val,VAL).length)B.push({t:'card',c:'b',title:'Tes valeurs : '+sel(d.val,VAL).join(', '),body:'Avant chaque grande décision de l\'année, demande-toi : est-ce que ça respecte ces valeurs ?'});
+ if(d.kp||d.lc)B.push({t:'card',c:'w',title:'Garder, lâcher',body:(d.kp?'Je garde : '+d.kp+'. ':'')+(d.lc?'Je lâche : '+d.lc+'.':'')});
+ if(sel(d.less,LESS).length||never.length)B.push({t:'card',c:'a',title:'Pour moins de '+low1((sel(d.less,LESS)[0]||never[0])),body:'Choisis une seule chose à diminuer ce mois-ci, et remplace-la par quelque chose de ta colonne « plus ». On ne supprime bien que ce qu\'on remplace.'});
+ B.push({t:'h2',x:'4. Tes exercices de sophrologie'},{t:'p',x:'À faire selon ton temps ('+(['5 minutes','10 minutes','20 minutes'][d.tm]||'ton temps disponible')+' par jour).',mut:1});
+ sp.forEach(e=>B.push({t:'card',c:'w',title:e.t,tag:e.min+' min',steps:e.steps}));
+ B.push({t:'h2',x:'5. Tes exercices de coaching'});co.forEach(e=>B.push({t:'card',c:'w',title:e.t,steps:e.steps}));
+ B.push({t:'h2',x:'6. Quelques pistes de naturopathie'});
+ if(na.length)na.forEach(e=>B.push({t:'card',c:'w',title:e.t,body:e.x}));else B.push({t:'p',x:'Ton bilan ne fait pas ressortir de signal particulier. Garde tes repères actuels.'});
+ B.push({t:'p',x:NATDISC,mut:1,s:1});
+ B.push({t:'h2',x:'7. '+L.nt},{t:'img',k:'o',alt:'Toile d\'araignée : aujourd\'hui et objectif'});
+ a.gaps.forEach(g=>B.push({t:'item',lead:AXL[g.a]+' : '+g.cur+'/5 → '+g.tg+'/5',rest:g.gap>=2?'Écart ambitieux : vise d\'abord +1, puis consolide avant de monter encore.':g.gap<=0?'À maintenir : protège ce qui fonctionne.':'Écart réaliste : un geste régulier suffit.'}));
+ d.pri.forEach((p,i)=>B.push({t:'item',lead:'Mon geste · '+AXL[p],rest:gesteOf(d,i)||'À définir ensemble'}));
+ if(d.ok27)B.push({t:'card',c:'g',title:'Je saurai que c\'est réussi quand…',body:'« '+d.ok27+' »'});
+ if(d.ob>=0)B.push({t:'card',c:'a',title:'Ton obstacle : '+OB[d.ob].toLowerCase(),body:OBTIP[d.ob]});
+ B.push({t:'h2',x:'8. Ton plan sur 12 mois'});
+ const gl=d.pri.map((p,i)=>AXL[p]+' : '+low1(gesteOf(d,i)||'un geste à choisir')),big=a.gaps[0];
+ B.push({t:'card',c:'w',title:'Mois 1 à 3 · Semer',body:'Commence par la version de 2 minutes de chaque geste. L\'objectif : que ce soit facile, pas parfait. '+gl.join(' · ')+'.'});
+ B.push({t:'card',c:'w',title:'Mois 4 à 6 · Installer',body:'Passe à la version complète. Chaque dimanche, 10 minutes de revue : ce qui a marché, ce qui coince, ta priorité de la semaine.'});
+ B.push({t:'card',c:'w',title:'Mois 7 à 9 · Ajuster',body:'Point d\'étape : que garder, alléger, remplacer ? '+(big?'Relis ton objectif sur '+AXL[big.a]+' ('+big.cur+' → '+big.tg+').':'')});
+ B.push({t:'card',c:'w',title:'Mois 10 à 12 · Célébrer',body:'Refais ce bilan, compare ta toile d\'araignée à celle d\'aujourd\'hui et fête ce qui a bougé. Puis pose la suite.'});
+ B.push({t:'note',x:'Mon engagement. '+engagement(d)});
+ B.push({t:'h2',x:'9. Pour aller plus loin'});
+ if(a.cta.explorer)B.push({t:'card',c:'b',tag:'Pour toi',title:'Explorer ton fonctionnement',body:'Des phrases sur l\'intensité, la pensée en arborescence ou le décalage te ressemblent. Mon exploration de fonctionnement compatible HPI / neuroatypie peut t\'aider à te comprendre. Ce n\'est ni un test de QI, ni un avis médical, ni un diagnostic. '+CFG.prixExplorer+' Écris-moi « '+CFG.kw.explorer+' ».'});
+ if(a.cta.naturo)B.push({t:'card',c:'b',tag:'Pour toi',title:'Une consultation de naturopathie',body:'Ton énergie, ton sommeil ou ta digestion méritent un vrai temps d\'écoute. On regarde ton hygiène de vie dans son ensemble et on construit des repères simples. Écris-moi « '+CFG.kw.naturo+' ».'});
+ if(a.cta.sophro||a.cta.coaching)B.push({t:'card',c:'b',tag:'Si tu veux',title:'Un accompagnement sophro et coaching',body:'Pour apaiser le stress et les émotions, ou poser tes objectifs et passer à l\'action, avec un cadre et du soutien. Écris-moi « '+CFG.kw.bilan+' ».'});
+ if(!a.cta.explorer&&!a.cta.naturo&&!a.cta.sophro&&!a.cta.coaching)B.push({t:'card',c:'b',tag:'Si tu veux',title:'Aller plus loin',body:'Pour approfondir ton bilan en visio ou par téléphone : écris-moi « '+CFG.kw.bilan+' ».'});
+ B.push({t:'note',x:'Tu peux refaire ce bilan et poser de nouveaux objectifs à tout moment de l\'année, pas seulement fin décembre : après un changement de vie, un moment symbolique, ou quand tu sens un décalage.'});
+ B.push({t:'p',x:DISC,mut:1,s:1},{t:'p',x:CFG.handle,mut:1,s:1});
+ return B}
+function recapHTML(d,U){const a=analyse(d),bars=d.r.map((v,i)=>`<div class="br"><span>${esc(AXL[i])}</span><i><b style="width:${v*20}%"></b></i><em>${v}/5</em></div>`).join('');
+ return recapBlocks(d).map(b=>{switch(b.t){
+  case 'hero':return `<header class="rh"><small>${esc(b.k)}</small><h1>${esc(b.title)}</h1>${b.sub?`<p class="big">${esc(b.sub)}</p>`:''}</header>`;
+  case 'h2':return `<h2>${esc(b.x)}</h2>`;
+  case 'p':return `<p class="${b.mut?'mut':''}">${esc(b.x)}</p>`;
+  case 'item':return `<div class="it"><b>${esc(b.lead)}</b><span>${esc(b.rest)}</span></div>`;
+  case 'card':return `<div class="card c${b.c==='w'?'':b.c}"><h3>${esc(b.title)}${b.tag?` <small>${esc(b.tag)}</small>`:''}</h3>${b.body?`<p>${esc(b.body)}</p>`:''}${b.steps?`<ol>${b.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:''}</div>`;
+  case 'img':return `<img class="viz" alt="${esc(b.alt)}" src="${U[b.k]}">`;
+  case 'bars':return `<div class="bars">${bars}</div>`;
+  case 'note':return `<p class="note">${esc(b.x)}</p>`;
+  default:return ''}}).join('\n')}
+/* ===== Questionnaire ===== */
+function initQuiz(){
+ let D=newData();D.fn=[3,3,3,3];let step=0,F=null;
+ const chips=(f,arr,m,max)=>`<div class="chips">${arr.map((t,i)=>`<button type="button" class="chip" data-act="tg" data-f="${f}" data-i="${i}" data-max="${max||0}" aria-pressed="${bit(m,i)}">${esc(t)}</button>`).join('')}</div>`;
+ const one=(f,arr,v)=>`<div class="chips">${arr.map((t,i)=>`<button type="button" class="chip" data-act="one" data-f="${f}" data-i="${i}" aria-pressed="${v===i}">${esc(t)}</button>`).join('')}</div>`;
+ const scale=(k,i,v,lab)=>`<div class="row"><p>${esc(lab)}</p><div class="sc" role="group" aria-label="${esc(lab)}">${[1,2,3,4,5].map(n=>`<button type="button" data-act="${k}" data-i="${i}" data-v="${n}" aria-pressed="${v===n}">${n}</button>`).join('')}</div></div>`;
+ const tin=(f,l,ph,ml)=>`<label class="f"><span>${l}</span><textarea rows="2" maxlength="${ml}" data-f="${f}" placeholder="${ph}">${esc(D[f])}</textarea></label>`;
+ const S=[
+ {t:'Bienvenue',h:()=>`<p class="lead">Prends 10 minutes pour faire le point sur ton année, puis poser des objectifs qui te ressemblent. Il n'y a pas de bonne ou de mauvaise réponse.</p><label class="f"><span>Ton prénom (facultatif)</span><input type="text" maxlength="24" data-f="n" value="${esc(D.n)}" placeholder="Camille"></label><p class="q">Tu veux faire le bilan de…</p>${one('per',['Mon année '+CFG.year,'Mes 12 derniers mois'],D.per)}<p class="mut">À la fin, tu obtiens tes visuels et un code. Tes réponses ne partent nulle part tant que tu ne l'envoies pas toi-même.</p>`,ok:()=>true},
+ {t:'Ton état des lieux',h:()=>`<p class="lead">Sur ${labels(D).past}, à quel point chaque phrase te ressemble ? <b>1</b> = pas du tout, <b>5</b> = tout à fait.</p>${AX.map((x,i)=>scale('sc',i,D.r[i],x.s)).join('')}`,ok:()=>D.r.every(v=>v>0),need:'Réponds aux 8 phrases pour continuer.'},
+ {t:'Corps et quotidien',h:()=>`<p class="q">Où cette période s'est-elle logée dans ton corps ?</p>${chips('bd',BODY,D.bd)}<p class="q">Dans ton quotidien, qu'est-ce qui te parle ?</p>${chips('nt',NAT,D.nt)}`,ok:()=>true},
+ {t:'Émotions',h:()=>`<p class="q">Les émotions les plus présentes (3 au maximum)</p>${chips('em',EMO,D.em,3)}${sel(D.em,EMO).length?`<ul class="ul">${sel(D.em,EMO).map(e=>`<li><b>${esc(e)}</b> — ${esc(EMSG[EMO.indexOf(e)])}</li>`).join('')}</ul>`:''}<p class="q">Ce qui t'a fait du bien</p>${chips('ok',HELPS,D.ok)}<p class="q">Ce qui t'a vidé(e)</p>${chips('drain',DRAIN,D.drain)}`,ok:()=>true},
+ {t:'Ta tête',h:()=>`${tin('pr','Ta plus belle fierté de la période','Ce que tu as réussi, même discret',110)}${tin('tr','Ce que tu as traversé sans que personne ne le voie','Quelque chose que tu as porté seul(e)',110)}<label class="f"><span>Ton année en un mot</span><input type="text" maxlength="32" data-f="w" value="${esc(D.w)}" placeholder="Transition, recentrage, élan…"></label>`,ok:()=>true},
+ {t:'Garder, lâcher',h:()=>`${tin('kp','Ce que je garde de cette période','Une habitude, une rencontre, une décision…',70)}${tin('lc','Ce que je lâche','Une croyance, un rythme, une relation…',70)}<p class="q">Ce que tu ne veux plus reproduire</p>${chips('nj',NEVER,D.nj)}${tin('njt','Autre chose ?','En quelques mots',90)}`,ok:()=>true},
+ {t:'Moins, plus, valeurs',h:()=>`<p class="q">Je veux moins de… (4 au maximum)</p>${chips('less',LESS,D.less,4)}<p class="q">Je veux plus de… (4 au maximum)</p>${chips('more',MORE,D.more,4)}<p class="q">Mes 3 valeurs essentielles</p>${chips('val',VAL,D.val,3)}`,ok:()=>true},
+ {t:'Ton fonctionnement',h:()=>`<p class="lead">Facultatif. Ces phrases servent à te proposer une piste adaptée. Elles ne posent aucun diagnostic.</p>${FN.map((x,i)=>scale('fn',i,D.fn[i],x)).join('')}`,ok:()=>true},
+ {t:L=>L.nt,h:()=>`<p class="lead">Choisis 3 axes au maximum, et pour chacun un geste minuscule, tenable.</p><div class="chips">${AXL.map((t,i)=>`<button type="button" class="chip" data-act="pri" data-i="${i}" aria-pressed="${D.pri.includes(i)}">${esc(t)}</button>`).join('')}</div><p><button type="button" class="lnk" data-act="sug">Me proposer mes 3 points à soigner</button></p>${D.pri.map(a=>{const g=D.gm[a]||[-1,''];return `<div class="card"><h3>${esc(AXL[a])}</h3><div class="opts">${GEST[a].map((t,i)=>`<button type="button" class="opt" data-act="gs" data-a="${a}" data-i="${i}" aria-pressed="${g[0]===i}">${esc(t)}</button>`).join('')}</div><label class="f"><span>Ou ton propre geste</span><input type="text" maxlength="70" data-gc="${a}" value="${g[0]===-1?esc(g[1]):''}" placeholder="Un geste de ton choix"></label><p class="q">Aujourd'hui ${D.r[a]}/5. Où veux-tu en être fin ${CFG.year+1} ?</p><div class="sc" role="group">${[1,2,3,4,5].map(n=>`<button type="button" data-act="tgt" data-a="${a}" data-v="${n}" aria-pressed="${(D.tgm[a]||Math.min(5,D.r[a]+2))===n}">${n}</button>`).join('')}</div></div>`}).join('')}`,ok:()=>D.pri.length>0,need:'Choisis au moins un axe.'},
+ {t:'Ton cadre',h:()=>`<p class="q">Tu peux consacrer…</p>${one('tm',TM,D.tm)}<p class="q">Ce qui te parle le plus</p>${one('st',STY,D.st)}<p class="q">Ce qui risque de te freiner</p>${one('ob',OB,D.ob)}<label class="f"><span>Ton mot pour ${labels(D).next}</span><input type="text" maxlength="32" data-f="w27" value="${esc(D.w27)}" placeholder="Douceur, élan, ancrage…"></label>${tin('ok27','Au 31 décembre prochain, à quoi verras-tu que c\'était réussi ?','Une phrase suffit',130)}`,ok:()=>D.tm>=0&&D.st>=0&&D.ob>=0,need:'Choisis ton temps, ce qui te parle et ton obstacle.'},
+ {t:'Pour la suite',h:()=>`<p class="lead">Ça ne t'engage à rien. Ça m'aide à te proposer la bonne suite.</p>${chips('ac',ACC,D.ac)}`,ok:()=>true}];
+ const app=Q('#app');
+ function shell(){const s=S[step],L=labels(D);const tt=typeof s.t==='function'?s.t(L):s.t;
+  app.innerHTML=`<div class="prog" aria-hidden="true"><i style="width:${(step+1)/S.length*100}%"></i></div><p class="kick">Étape ${step+1} sur ${S.length}</p><h1>${esc(tt)}</h1><div id="body">${s.h()}</div><p class="warn" id="warn" role="status"></p><div class="nav">${step>0?'<button type="button" class="btn ghost" data-act="prev">Retour</button>':'<span></span>'}<button type="button" class="btn" data-act="next">${step===S.length-1?'Voir mon bilan':'Continuer'}</button></div>`}
+ function body(){Q('#body').innerHTML=S[step].h()}
+ async function result(){app.innerHTML='<p class="kick">Je prépare ton bilan…</p>';F=finalize(D);await loadFonts();const b=urlOf(drawBilan(F)),code=await encode(F),a=analyse(F);
+  const cards=[];
+  cards.push(`<div class="card cb"><small>${a.cta.explorer?'Pour toi':'Si ça te parle'}</small><h3>Explorer ton fonctionnement</h3><p>Une exploration de ton fonctionnement (haut potentiel, neuroatypie) : intensité, pensée, sensibilité, besoins. Ce n'est ni un test de QI, ni un avis médical, ni un diagnostic. ${esc(CFG.prixExplorer)} Écris-moi « ${CFG.kw.explorer} ».</p></div>`);
+  cards.push(`<div class="card cb"><small>${a.cta.naturo?'Pour toi':'Si ça te parle'}</small><h3>Une consultation de naturopathie</h3><p>Énergie, sommeil, digestion : on regarde ton hygiène de vie dans son ensemble et on pose des repères simples. Écris-moi « ${CFG.kw.naturo} ».</p></div>`);
+  const axes=F.pri.map(p=>AXL[p]);
+  app.innerHTML=`<p class="kick">Ton aperçu est prêt</p><h1>${F.n?esc(F.n)+', voici ton aperçu':'Voici ton aperçu'}</h1><p class="lead">Un premier regard sur ton état des lieux. Ton bilan complet se prépare avec moi.</p>
+<img class="viz" alt="Ton état des lieux" src="${b}">
+<p class="mut">Sur mobile, appuie longuement sur l'image pour l'enregistrer.</p>
+<div class="card cbk"><h2>Reçois ton bilan complet</h2><p>Ce que tu as là n'est qu'un aperçu. Dans ton bilan complet, je te prépare :</p><ul class="ul"><li>Ta lecture détaillée, axe par axe</li><li>Tes exercices de sophrologie et de coaching, choisis selon tes réponses</li><li>Des pistes de naturopathie adaptées</li><li>Ta boussole « ce que je laisse, ce que j'invite »</li><li>Ta carte d'objectifs « aujourd'hui → fin ${CFG.year+1} »${axes.length?' ('+esc(axes.join(', '))+')':''}, tes gestes et ton plan sur 12 mois</li></ul><p>Copie ton code et envoie-le moi en message privé avec le mot « ${CFG.kw.bilan} », et je te réponds avec ton bilan en PDF.</p><label class="f"><span>Ton code</span><textarea id="code" rows="7" readonly>${code}</textarea></label><div class="nav"><button type="button" class="btn" data-act="copy">Copier le code</button><a class="btn ghost" href="${esc(CFG.ig)}" target="_blank" rel="noopener">Ouvrir Instagram</a></div><p class="warn" id="warn" role="status"></p><p class="mut">Ce code contient tes réponses. Tu choisis à qui l'envoyer.</p></div>
+<h2>Pour aller plus loin</h2>${cards.join('')}<div class="nav"><button type="button" class="btn ghost" data-act="again">Refaire le questionnaire</button></div><p class="mut">${esc(DISC)}</p>`;window.scrollTo(0,0)}
+ app.addEventListener('click',async e=>{const t=e.target.closest('[data-act]');if(!t)return;const act=t.dataset.act,i=+t.dataset.i;
+  if(act==='tg'){const f=t.dataset.f,mx=+t.dataset.max;if(!bit(D[f],i)&&mx&&cnt(D[f])>=mx)return;D[f]^=(1<<i);body()}
+  else if(act==='one'){D[t.dataset.f]=i;body()}
+  else if(act==='sc'){D.r[i]=+t.dataset.v;body()}
+  else if(act==='fn'){D.fn[i]=+t.dataset.v;body()}
+  else if(act==='pri'){const k=D.pri.indexOf(i);if(k>=0){D.pri.splice(k,1);delete D.gm[i];delete D.tgm[i]}else if(D.pri.length<3){D.pri.push(i);D.gm[i]=[-1,'']}body()}
+  else if(act==='sug'){const lo=D.r.map((v,k)=>({v,k})).sort((a,b)=>a.v-b.v||a.k-b.k).slice(0,3).map(x=>x.k);D.pri=lo;D.gm={};lo.forEach(k=>D.gm[k]=[-1,'']);body()}
+  else if(act==='tgt'){D.tgm[+t.dataset.a]=+t.dataset.v;body()}
+  else if(act==='gs'){const a=+t.dataset.a;D.gm[a]=[i,''];body()}
+  else if(act==='prev'){step--;shell();window.scrollTo(0,0)}
+  else if(act==='next'){const s=S[step];if(!s.ok()){Q('#warn').textContent=s.need||'';return}if(step<S.length-1){step++;shell();window.scrollTo(0,0)}else result()}
+  else if(act==='copy'){const el=Q('#code');const ok=await copyText(el.value,el);Q('#warn').textContent=ok?'Code copié. Colle-le dans ta conversation.':'Sélectionne le code et copie-le à la main.'}
+  else if(act==='again'){D=newData();D.fn=[3,3,3,3];step=0;shell();window.scrollTo(0,0)}});
+ app.addEventListener('input',e=>{const t=e.target;if(t.dataset.f)D[t.dataset.f]=t.value;else if(t.dataset.gc){const a=+t.dataset.gc;D.gm[a]=[-1,t.value]}});
+ shell();window.__D=()=>D}
+/* ===== Historique des bilans ===== */
+const Hist={db:null,key:'bilan_hist_v1',mode:'local',
+ async init(){try{this.db=window.claude&&await claude.use('db')}catch(e){this.db=null}this.mode=this.db?'db':'local'},
+ lsGet(){try{return JSON.parse(localStorage.getItem(this.key)||'[]')}catch(e){return[]}},
+ lsSet(a){try{localStorage.setItem(this.key,JSON.stringify(a));return true}catch(e){return false}},
+ async list(){let r;if(this.db){const s=await this.db.collection('bilans').orderBy('ts','desc').limit(500).get();r=s.docs.map(x=>({id:x.id,...x.data()}))}else r=this.lsGet();return r.sort((p,q)=>q.ts-p.ts)},
+ async put(e){const{id,...rest}=e;if(this.db){await this.db.doc('bilans/'+id).set(rest);return true}const a=this.lsGet().filter(x=>x.id!==id);a.push(e);return this.lsSet(a)},
+ async del(id){if(this.db){await this.db.doc('bilans/'+id).delete();return}this.lsSet(this.lsGet().filter(x=>x.id!==id))},
+ async get(id){const l=await this.list();return l.find(x=>x.id===id)}};
+const hid=c=>'b'+chk(c)+chk(c.split('').reverse().join(''));
+/* ===== Générateur (Caroline) ===== */
+function initPro(){
+ const app=Q('#app');let delArm=null;
+ app.innerHTML=`<p class="kick">Espace privé</p><h1>Générateur de bilans</h1><p class="lead">Colle le code reçu en message privé. Je génère le récap complet de la personne et je le garde dans l'historique.</p><label class="f"><span>Code reçu</span><textarea id="code" rows="4" placeholder="BIL2C.…"></textarea></label><div class="nav"><button type="button" class="btn" id="gen">Générer le récap</button></div><p class="warn" id="err" role="alert"></p>
+<section class="card" id="hist"><h2 style="margin-top:0">Historique</h2><p class="mut" id="hmode"></p><label class="f"><span>Rechercher</span><input type="text" id="hq" placeholder="Prénom ou note"></label><div id="hlist"></div><details><summary class="lnk">Sauvegarde et restauration</summary><div class="nav"><button type="button" class="btn ghost" id="hexp">Sauvegarder l'historique (.json)</button></div><label class="f"><span>Restaurer : colle le contenu d'une sauvegarde</span><textarea id="himp" rows="3"></textarea></label><div class="nav"><button type="button" class="btn ghost" id="hrest">Restaurer</button></div><p class="warn" id="hmsg" role="status"></p></details></section><div id="out"></div>`;
+ const fmt=ts=>new Date(ts).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'});
+ async function renderHist(){const q=(Q('#hq').value||'').toLowerCase();let l=[];try{l=await Hist.list()}catch(e){Q('#hlist').innerHTML='<p class="warn">Impossible de lire l\'historique pour le moment.</p>';return}
+  Q('#hmode').textContent=(Hist.mode==='db'?'Enregistré dans la base privée de cette page.':'Enregistré dans ce navigateur uniquement : il peut être vidé. Pense à la sauvegarde.')+' '+l.length+' bilan'+(l.length>1?'s':'')+'.';
+  l=l.filter(x=>!q||(x.name||'').toLowerCase().includes(q)||(x.note||'').toLowerCase().includes(q));
+  Q('#hlist').innerHTML=l.length?l.map(x=>`<div class="hrow"><div><b>${esc(x.name||'Sans prénom')}</b><span class="mut"> · ${esc(fmt(x.ts))}${x.flags&&x.flags.length?' · '+esc(x.flags.join(', ')):''}</span></div><label class="chk"><input type="checkbox" data-sent="${esc(x.id)}" ${x.sent?'checked':''}> Bilan envoyé</label><input type="text" class="hnote" data-note="${esc(x.id)}" maxlength="120" placeholder="Note" value="${esc(x.note||'')}"><div class="nav"><button type="button" class="btn ghost sm" data-open="${esc(x.id)}">Ouvrir</button><button type="button" class="btn ghost sm" data-del="${esc(x.id)}">${delArm===x.id?'Confirmer la suppression':'Supprimer'}</button></div></div>`).join(''):'<p class="mut">Aucun bilan pour le moment.</p>'}
+ async function generate(text,fromHist){const err=Q('#err'),out=Q('#out');err.textContent='';out.innerHTML='';
+  try{const d=await decode(text);await loadFonts();const U={b:urlOf(drawBilan(d)),p:urlOf(drawPM(d)),o:urlOf(drawObj(d))},b=U.b,o=U.o,a=analyse(d);
+   const norm=String(text).replace(/\s+/g,'').match(/BIL2[BC]\.[A-Za-z0-9_-]+\.[0-9a-z]{4}/)[0];
+   if(!fromHist){const id=hid(norm);try{const old=await Hist.get(id);await Hist.put({id,ts:old?old.ts:Date.now(),name:d.n||'',per:d.per,code:norm,sent:old?!!old.sent:false,note:old?old.note||'':'',flags:[a.cta.explorer?'piste exploration':'',a.cta.naturo?'piste naturo':''].filter(Boolean)});await renderHist()}catch(e){Q('#hmsg').textContent='Le récap est prêt, mais je n\'ai pas pu l\'ajouter à l\'historique.'}}
+   const notes=[`Signaux « fonctionnement » : ${a.fnS}/20${a.fnS>=14?' (piste exploration HPI / neuroatypie)':''}`,`Signes naturo cochés : ${a.natN}${a.natN>=2?' (piste consultation naturo)':''}`,'Axes les plus bas : '+a.lo.map(h=>AXL[h.i]+' '+h.v+'/5').join(', '),'Intérêts cochés : '+(sel(d.ac,ACC).join(' ; ')||'aucun')];
+   out.innerHTML=`<div class="card ca"><h3>Pour toi, avant d'envoyer</h3><ul class="ul">${notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div><div class="nav"><button type="button" class="btn" id="sv">Télécharger le PDF</button><button type="button" class="btn ghost" id="sb">Image état des lieux</button><button type="button" class="btn ghost" id="sp">Image boussole</button><button type="button" class="btn ghost" id="so">Image objectifs</button></div><p class="warn" id="msg" role="status"></p><article class="recap" id="rc">${recapHTML(d,U)}</article>`;
+   const base='bilan-'+(d.n||'client').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+   const say=r=>{Q('#msg').textContent=r==='ok'?'Enregistré.':r==='unavailable'?'L\'enregistrement n\'est pas disponible ici : fais un clic droit sur l\'image ou une capture d\'écran.':r==='declined'?'Enregistrement annulé.':'Impossible d\'enregistrer pour le moment.'};
+   Q('#sv').onclick=async()=>{Q('#msg').textContent='Je prépare le PDF…';try{await loadFonts();const blob=buildPdf(drawPdfPages(d));say(await saveFile(base+'.pdf',blob))}catch(e){Q('#msg').textContent='Impossible de créer le PDF.'}};
+   Q('#sb').onclick=async()=>say(await saveFile(base+'-etat-des-lieux.png',dataToBlob(b)));
+   Q('#sp').onclick=async()=>say(await saveFile(base+'-boussole.png',dataToBlob(U.p)));
+   Q('#so').onclick=async()=>say(await saveFile(base+'-objectifs.png',dataToBlob(o)));
+   out.scrollIntoView({behavior:'smooth'})
+  }catch(e){err.textContent=e.message||'Code invalide.'}}
+ Q('#gen').addEventListener('click',()=>generate(Q('#code').value,false));
+ Q('#hq').addEventListener('input',renderHist);
+ Q('#hlist').addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.open){const x=await Hist.get(t.dataset.open);if(x){Q('#code').value=x.code;generate(x.code,true)}}
+  else if(t.dataset.del){const id=t.dataset.del;if(delArm===id){delArm=null;try{await Hist.del(id)}catch(er){}}else delArm=id;renderHist()}});
+ Q('#hlist').addEventListener('change',async e=>{const t=e.target;const id=t.dataset.sent||t.dataset.note;if(!id)return;const x=await Hist.get(id);if(!x)return;if(t.dataset.sent)x.sent=t.checked;else x.note=t.value;try{await Hist.put(x)}catch(er){Q('#hmsg').textContent='Modification non enregistrée.'}});
+ Q('#hexp').addEventListener('click',async()=>{const l=await Hist.list();const r=await saveFile('historique-bilans.json',JSON.stringify({v:1,bilans:l}));Q('#hmsg').textContent=r==='ok'?'Sauvegarde enregistrée.':r==='declined'?'Sauvegarde annulée.':'Sauvegarde impossible ici.'});
+ Q('#hrest').addEventListener('click',async()=>{try{const j=JSON.parse(Q('#himp').value);if(!j||!Array.isArray(j.bilans))throw 0;let n=0;for(const x of j.bilans){if(x&&x.id&&x.code&&x.ts){await Hist.put({id:String(x.id),ts:+x.ts,name:String(x.name||''),per:+x.per||0,code:String(x.code),sent:!!x.sent,note:String(x.note||''),flags:Array.isArray(x.flags)?x.flags.map(String):[]});n++}}Q('#hmsg').textContent=n+' bilan(s) restauré(s).';Q('#himp').value='';renderHist()}catch(e){Q('#hmsg').textContent='Ce contenu n\'est pas une sauvegarde valide.'}});
+ Hist.init().then(renderHist)}
+if(MODE==='quiz')initQuiz();else initPro();
+
+</script>
+
+</body>
+</html>
