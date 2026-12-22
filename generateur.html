@@ -247,6 +247,156 @@ function drawPM(d){const L=labels(d),c=cv(1080,1350),x=c.getContext('2d');
  const ey=by+216;if(ey<1240){x.fillStyle='#fff';rr(x,56,ey,968,Math.min(1250-ey,170),32);x.fill();x.fillStyle=C.blue;x.font='700 26px '+FB;x.fillText('MON ENGAGEMENT',90,ey+44);x.fillStyle=C.ink;x.font='400 29px '+FB;wrapT(x,engagement(d),90,ey+88,900,38,3)}
  x.fillStyle=C.blue;x.font='600 27px '+FB;x.fillText(CFG.handle,56,1316);x.textAlign='right';x.fillText('Bilan sophro · naturo · coaching',1024,1316);x.textAlign='left';return c}
 
+/* ===== Personnalisation du récap ===== */
+const lc1=t=>String(t||'').replace(/^./,m=>m.toLowerCase());
+const joinFr=a=>a.length<=1?(a[0]||''):a.slice(0,-1).join(', ')+' et '+a[a.length-1];
+function ctx(d){const a=analyse(d);
+ const g=d.pri.map((p,i)=>({ax:p,t:gesteOf(d,i)||'',cur:d.r[p],tg:(d.tg&&d.tg[i])||Math.min(5,d.r[p]+2)}));
+ return{d,a,L:labels(d),r:d.r,n:d.n||'',mot:d.w27||'',w:d.w||'',g,g1:(g[0]&&g[0].t)?lc1(g[0].t):'ton premier geste',
+  em:sel(d.em,EMO),dr:sel(d.drain,DRAIN),nts:sel(d.nt,NAT),bd:sel(d.bd,BODY).filter(x=>x!==BODY[6]),vals:sel(d.val,VAL),
+  less:sel(d.less,LESS),more:sel(d.more,MORE),never:sel(d.nj,NEVER),ok:sel(d.ok,HELPS),ob:d.ob>=0?OB[d.ob]:'',
+  tm:[5,10,20][d.tm]||20,has:{em:i=>bit(d.em,i),dr:i=>bit(d.drain,i),nt:i=>bit(d.nt,i),bd:i=>bit(d.bd,i),nj:i=>bit(d.nj,i)}}}
+const ax=(c,i)=>lc1(AXL[i])+' ('+c.r[i]+'/5)';
+/* ----- Ce que je remarque ----- */
+function insights(c){const R=[],r=c.r,h=c.has,N=c.n?c.n+', ':'';
+ const add=(p,t)=>R.push({p,t});
+ if(r[1]<=2&&(h.nt(1)||h.nt(2)))add(95,`Ton sommeil est à ${r[1]}/5 et tu signales ${h.nt(1)&&h.nt(2)?'des difficultés à t\'endormir et des réveils la nuit':h.nt(1)?'des difficultés à t\'endormir':'des réveils la nuit'}. C'est probablement ton premier levier : l'énergie, l'humeur et la patience en dépendent.`);
+ if(r[1]<=3&&(h.dr(1)||h.nj(5)))add(88,`Écrans et sommeil : tu cites les écrans parmi ce qui te vide${r[1]<=3?' et ton sommeil est à '+r[1]+'/5':''}. Couper les écrans 30 minutes avant le coucher est un geste simple à tester.`);
+ if(r[0]<=2&&r[2]<=2)add(90,`Énergie (${r[0]}/5) et digestion (${r[2]}/5) sont basses ensemble. Le rythme et la qualité des repas méritent d'être regardés en premier.`);
+ if(r[0]<=3&&h.nt(0)&&h.nt(4))add(80,`Tu notes des coups de fatigue et des envies de sucre. Ils sont souvent liés au rythme des repas : un petit-déjeuner plus solide et des repas réguliers peuvent aider.`);
+ if(r[3]<=2&&r[4]<=2)add(92,`Charge mentale (${r[3]}/5) et émotions (${r[4]}/5) débordent en même temps. Avant de chercher à tout régler, apprends à redescendre : c'est le rôle de tes exercices de respiration ci-dessous.`);
+ if(r[3]<=2&&h.dr(0))add(78,`Le travail fait partie de ce qui te vide, et ton calme est à ${r[3]}/5. Un rituel de sortie de journée (3 respirations, 5 minutes de marche) peut marquer la frontière.`);
+ if(r[5]<=2&&(h.em(6)||h.dr(7)))add(86,`Tes relations sont à ${r[5]}/5 et tu évoques la solitude. Un seul lien régulier (un appel, un café par semaine) vaut mieux qu'une grande résolution.`);
+ if(r[5]>=4&&r[3]<=3)add(70,`Tes relations sont solides (${r[5]}/5) alors que ton calme est fragile (${r[3]}/5) : tes proches sont une ressource. Dis-leur ce qui t'aiderait concrètement.`);
+ if(h.em(2)&&(h.nj(1)||h.dr(3)||h.dr(6)))add(84,`Tu cites la colère${h.nj(1)?' et le fait de dire oui par peur de décevoir':''}. Souvent, la colère signale une limite franchie : c'est une information, pas un défaut.`);
+ if(h.em(5)&&r[7]<=3)add(82,`Culpabilité et temps pour toi à ${r[7]}/5 vont souvent ensemble. Transformer « je devrais » en « j'ai besoin de » aide à prendre ce temps sans te le reprocher.`);
+ if(h.em(1)&&r[3]<=3)add(76,`Tu cites l'anxiété alors que ta charge mentale pèse. Ce qui aide d'abord : le corps (respiration longue, ancrage), avant les pensées.`);
+ if(h.em(3)&&(r[7]<=3||r[5]<=3))add(74,`La tristesse est présente. Elle demande de la douceur et du lien, pas de la performance : programme une chose agréable cette semaine.`);
+ if(r[6]<=2)add(79,`Le sens est à ${r[6]}/5. C'est souvent le signe qu'il faut changer une chose précise${c.vals.length?', pas tout : tes valeurs ('+joinFr(c.vals.map(lc1))+') peuvent servir de boussole':''}.`);
+ if(r[7]<=2&&c.d.ob===0)add(85,`Le temps pour toi est à ${r[7]}/5 et ton obstacle est le manque de temps. Les gestes de 2 minutes sont faits pour ça : mieux vaut peu, mais chaque jour.`);
+ if(c.d.ob===5&&h.nj(3))add(72,`Perfectionnisme : tu le cites à la fois comme frein et comme schéma à ne plus reproduire. « Assez bien » deviendra ton nouvel objectif.`);
+ if(c.bd.length>=2)add(68,`Ton corps parle à plusieurs endroits (${joinFr(c.bd.map(lc1))}). Ce sont des signaux de charge : le scan corporel du soir t'aidera à les repérer plus tôt.`);
+ if(c.d.kp&&c.d.lc)add(66,`Tu gardes « ${c.d.kp} » et tu lâches « ${c.d.lc} » : c'est déjà un plan. Écris-le quelque part où tu le verras.`);
+ const hi=c.a.hi[0],lo=c.a.lo[0];
+ if(hi&&lo&&hi.v>lo.v)add(40,`Appuie-toi sur ta force (${ax(c,hi.i)}) pour soutenir ce qui est plus fragile (${ax(c,lo.i)}) : ce qui fonctionne bien chez toi peut servir de modèle.`);
+ R.sort((x,y)=>y.p-x.p);return R.slice(0,4).map(x=>x.t)}
+function heroText(c){const a=c.a,hi=a.hi,lo=a.lo,N=c.n?c.n+', ':'',P=[];
+ P.push(`${N}${c.L.past==='2026'?'cette année':'sur cette période'}, tes points forts : ${ax(c,hi[0].i)}${hi[1]?' et '+ax(c,hi[1].i):''}.`);
+ P.push(`Ce qui t'a le plus coûté : ${ax(c,lo[0].i)}${lo[1]?' et '+ax(c,lo[1].i):''}${c.dr.length?', avec '+joinFr(c.dr.map(lc1).slice(0,2))+(c.dr.length>1?' qui te vident':' qui te vide'):''}.`);
+ if(c.em.length)P.push(`Côté émotions, ${joinFr(c.em.map(lc1))} ${c.em.length>1?'ont été les plus présentes':'a été la plus présente'}.`);
+ P.push(`Pour ${c.L.next}, ton plan démarre petit : « ${c.g1} »${c.mot?', porté par ton mot « '+c.mot+' »':''}${c.vals.length?' et tes valeurs ('+joinFr(c.vals.map(lc1))+')':''}.`);
+ return P.join(' ')}
+
+function whyText(w){const P=[];
+ if(w.low&&w.low.length)P.push('ton '+joinFr(w.low)+(w.low.length>1?' sont bas':' est bas'));
+ if(w.goal&&w.goal.length)P.push('tu as choisi '+joinFr(w.goal)+' dans tes objectifs');
+ if(w.em&&w.em.length)P.push('tu cites '+joinFr(w.em));
+ if(w.zone&&w.zone.length)P.push('tu sens des tensions ('+joinFr(w.zone)+')');
+ if(w.drain&&w.drain.length)P.push('ça te vide : '+joinFr(w.drain));
+ if(w.nt&&w.nt.length)P.push('tu signales : '+joinFr(w.nt));
+ if(w.ob)P.push('ton principal frein est '+w.ob);
+ if(w.nj&&w.nj.length)P.push('tu veux arrêter : '+joinFr(w.nj));
+ if(w.misc&&w.misc.length)P.push(joinFr(w.misc));
+ if(w.st)P.push('tu aimes '+w.st);
+ return P.length?'Pour toi, parce que '+joinFr(P.slice(0,3))+'.':null}
+const W0=()=>({low:[],goal:[],em:[],zone:[],drain:[],nt:[],nj:[],misc:[]});
+/* ----- Sophrologie ----- */
+const SX=[
+ {t:'Respiration 5 – 7',min:3,ax:[3,4,1],em:[1],zones:[4],st:0,steps:c=>['Installe-toi, une main sur le ventre, les épaules relâchées.','Inspire par le nez en comptant 5.','Expire doucement par la bouche en comptant 7.','Répète pendant 3 minutes'+(c.mot?', en te répétant « '+c.mot+' » à chaque expiration':'')+'.']},
+ {t:'Cohérence cardiaque',min:5,ax:[3,0],nt:[0,6],st:0,steps:c=>['Assieds-toi, dos soutenu.','Inspire 5 secondes, expire 5 secondes, sans pause, pendant 5 minutes (environ 6 cycles par minute).','Fais-le 3 fois par jour : au réveil, avant le déjeuner, en fin d\'après-midi.','Place une alarme sur tes moments de tension : '+(c.dr[0]?lc1(c.dr[0]):'le travail')+'.']},
+ {t:'Scan corporel express',min:5,ax:[4,3,7],zones:[0,1,2,3,5],st:3,steps:c=>['Ferme les yeux, 3 respirations lentes.','Parcours ton corps de haut en bas : front, mâchoire, épaules, ventre, jambes.',c.bd[0]?`Reste plus longtemps sur ${lc1(c.bd[0])}, ta zone la plus sollicitée.`:'Repère la zone la plus tendue.','Sur cette zone, envoie 3 longues expirations.','Ouvre les yeux et étire-toi.']},
+ {t:'Détente épaules et mâchoire',min:4,ax:[3,0],zones:[0,1,5],drain:[0],st:2,steps:c=>['Inspire en montant les épaules vers les oreilles.','Expire en les laissant tomber d\'un coup, bouche entrouverte.','Fais 3 cercles d\'épaules vers l\'arrière.','Desserre la mâchoire : langue détendue, dents légèrement écartées.','Répète 4 fois, idéalement à chaque fois que tu t\'assois pour travailler.']},
+ {t:'La main sur le ventre',min:5,ax:[2,3],zones:[2],nt:[3,5],em:[1],st:0,steps:c=>['Assieds-toi ou allonge-toi, une main sur le ventre.','Inspire en gonflant doucement le ventre sous la main.','Expire en le laissant se creuser, sans forcer.','Reste 10 respirations, idéalement avant un repas pour ralentir.']},
+ {t:'Ancrage 5 – 4 – 3 – 2 – 1',min:3,ax:[3,4],em:[1],zones:[5],drain:[2,5],st:3,steps:c=>['Repère 5 choses que tu vois.','4 choses que tu touches.','3 sons que tu entends.','2 odeurs.','1 goût, ou une grande inspiration.']},
+ {t:'Le lieu refuge',min:10,ax:[1,7,4],em:[3,6],nt:[1,2],st:3,steps:c=>['Ferme les yeux et choisis un lieu où tu te sens en sécurité'+(c.more.length?' (en pensant à « '+lc1(c.more[0])+' »)':'')+'.','Observe les détails : lumière, sons, odeurs, température.','Installe-toi dedans et laisse ton corps s\'y poser.','Associe un mot à ce lieu pour le retrouver vite'+(c.mot?' : pourquoi pas « '+c.mot+' » ?':'.'),'Reviens doucement en bougeant les doigts.']},
+ {t:'La descente du soir',min:5,ax:[1],nt:[1,2],drain:[1,4],st:0,steps:c=>['Au lit, lumière éteinte, expire profondément 3 fois.','Contracte les pieds 5 secondes, relâche. Monte : mollets, cuisses, ventre, épaules, visage.','Compte tes expirations de 10 à 1.',c.has.nt(2)?'Si tu te réveilles la nuit, reprends simplement le décompte de 10 à 1 sans regarder l\'heure.':'Si ton mental s\'agite, reviens simplement au souffle.']},
+ {t:'Auto-massage et étirement',min:5,ax:[0,2,3],zones:[0,3],st:2,steps:c=>['Masse la nuque et les trapèzes avec la pulpe des doigts, 1 minute.','Penche la tête sur le côté, main sur l\'oreille, 3 respirations par côté.','Étire les bras au-dessus de la tête, puis laisse-les retomber.','Termine par 3 respirations ventrales.']},
+ {t:'Le sas de transition',min:3,ax:[3,5,7],drain:[0,2,3],st:0,steps:c=>['Avant de passer d\'un moment à un autre, arrête-toi pour 3 respirations.',c.dr[0]?`Dépose mentalement ce qui concerne « ${lc1(c.dr[0])} » avant de rentrer chez toi ou de changer d'activité.`:'Dépose mentalement ce que tu laisses derrière toi.','Pose une intention pour la suite : calme, écoute, légèreté.']},
+ {t:'Trois lignes pour déposer',min:5,ax:[4,3,6],em:[2,3,5],st:1,steps:c=>['Prends un carnet, 5 minutes.','Écris : ce qui a été dur, ce qui a été doux, ce que je laisse ici'+(c.d.lc?' (par exemple : « '+c.d.lc+' »)':'')+'.','Relis la dernière ligne à voix haute, puis ferme le carnet.']},
+ {t:'La respiration de la colère',min:3,ax:[4],em:[2],drain:[3,6],st:2,steps:c=>['Debout, inspire profondément par le nez.','Souffle l\'air par la bouche en 6 secondes, comme à travers une paille.','Secoue les mains et les bras 20 secondes.','Demande-toi : quelle limite a été franchie ? Que dois-je poser ?']},
+ {t:'La visualisation du 31 décembre',min:10,ax:[6,7],em:[4,7],st:3,steps:c=>['Ferme les yeux, 3 respirations lentes.',`Projette-toi au 31 décembre ${CFG.year+1}.`,c.d.ok27?`Vois ce qui te dit que l'année a été réussie : « ${c.d.ok27} ».`:'Vois ce qui te dit que l\'année a été réussie.',c.mot?`Ressens ton mot « ${c.mot} » dans ton corps.`:'Ressens ce que ton corps éprouve.','Reviens et note une phrase.']},
+ {t:'Ancrer ta fierté',min:5,ax:[7,6],em:[7,4],st:1,steps:c=>[c.d.pr?`Relis ta fierté : « ${c.d.pr} ».`:'Pense à une chose dont tu es fier ou fière.','Retrouve la sensation dans ton corps : où la sens-tu ?','Pose une main à cet endroit et respire 5 fois.','Associe un geste discret (pouce contre l\'index) pour la retrouver.']},
+ {t:'Relâcher les yeux et les écrans',min:3,ax:[0,1],drain:[1],zones:[5],st:2,steps:c=>['Toutes les heures, détourne les yeux de l\'écran.','Regarde au loin 20 secondes (règle 20-20-20).','Ferme les yeux et pose les paumes dessus, 5 respirations.','Cligne des yeux 10 fois.']},
+ {t:'La marche consciente',min:10,ax:[0,6,7],em:[0,3],nt:[0],st:2,steps:c=>['Sors sans écouteurs, 10 minutes.','Observe 3 couleurs, 3 sons, 3 odeurs.','Cale ta respiration sur tes pas (inspire 4 pas, expire 6 pas).','Reviens en notant une chose qui t\'a fait du bien.']},
+ {t:'La main sur le cœur',min:5,ax:[4,5],em:[3,6],st:3,steps:c=>['Pose une main sur ton cœur, l\'autre sur ton ventre.','Respire lentement en sentant la chaleur de ta main.','Dis-toi : « C\'est dur en ce moment, et je suis là pour moi. »','Reste 10 respirations, puis choisis une personne à qui envoyer un message.']},
+ {t:'Respiration carrée avant une décision',min:3,ax:[3,6],drain:[5],st:0,steps:c=>['Inspire 4 secondes, retiens 4, expire 4, retiens 4.','Fais 5 cycles.','Pose ensuite la question : qu\'est-ce qui est important pour moi, là maintenant ?'+(c.vals.length?` (rappel : ${joinFr(c.vals.map(lc1))})`:'')]}];
+function pickSX(c){
+ const maxMin=c.tm,st=c.d.st;
+ const scored=SX.map(e=>{let s=0;const w=W0();
+  (e.ax||[]).forEach(a=>{const nm=lc1(AXL[a])+' ('+c.r[a]+'/5)';if(c.d.pri.includes(a)){s+=2;w.goal.push(lc1(AXL[a]))}if(c.r[a]<=2){s+=3;w.low.push(nm)}else if(c.r[a]===3)s+=1});
+  (e.em||[]).forEach(i=>{if(c.has.em(i)){s+=3;w.em.push(lc1(EMO[i]))}});
+  (e.zones||[]).forEach(z=>{if(c.has.bd(z)){s+=3;w.zone.push(lc1(BODY[z]))}});
+  (e.drain||[]).forEach(i=>{if(c.has.dr(i)){s+=2;w.drain.push(lc1(DRAIN[i]))}});
+  (e.nt||[]).forEach(i=>{if(c.has.nt(i)){s+=2;w.nt.push(lc1(NAT[i]))}});
+  if(e.st===st){s+=2;w.st=lc1(STY[st])}
+  if(e.min>maxMin)s-=100;
+  return{e,s,w}}).sort((a,b)=>b.s-a.s);
+ return scored.slice(0,3).map(x=>({t:x.e.t,min:x.e.min,steps:x.e.steps(c),why:whyText(x.w)||'Un exercice de base, utile quelle que soit la situation.'}))}
+/* ----- Coaching ----- */
+const CX=[
+ {t:'Le pas de 2 minutes',ob:[0,1,3],ax:[0,7],steps:c=>[`Prends ton geste : « ${c.g1} ».`,'Réduis-le à sa version de 2 minutes.','Ne fais que celle-là pendant une semaine.','Augmente ensuite, seulement si tu en as envie.']},
+ {t:'Le plan « Si… alors… »',ob:[2,1],steps:c=>['Choisis un déclencheur : « Quand je me brosse les dents… ».',`Associe ton geste : « …alors ${c.g1}. »`,'Écris la phrase sur un post-it, visible.','Garde-la 3 semaines avant de changer.']},
+ {t:'Le non élégant',ob:[4],ax:[5,3],nj:[1,6],dr:[3,6],em:[2,5],steps:c=>['Repère une sollicitation du mois à refuser'+(c.dr.includes(DRAIN[3])?' (dans tes conflits avec des proches, par exemple)':'')+'.','Prépare ta phrase : « Merci d\'y avoir pensé, je ne peux pas, mais… ».','Dis-la à voix haute, devant un miroir.','Note comment tu te sens après.']},
+ {t:'Le tri des engagements',ob:[0,3],ax:[3,6,7],nj:[0,7],dr:[0,6],steps:c=>['Liste tes engagements en cours.','Colore-les : garder, réduire, arrêter.',c.d.lc?`Commence par ce que tu as dit vouloir lâcher : « ${c.d.lc} ».`:'Choisis-en un à arrêter ce mois-ci.','Prévois comment l\'annoncer.']},
+ {t:'La revue du dimanche',ob:[2,5],ax:[6,7],steps:c=>['Chaque dimanche, 10 minutes avec un carnet.','Note une victoire, une difficulté, un ajustement.',`Vérifie tes gestes : ${joinFr(c.g.map(x=>'« '+lc1(x.t||'à choisir')+' »'))}.`,'Choisis ta priorité de la semaine et planifie-la dans l\'agenda.']},
+ {t:'Les alliés',ob:[4,1],ax:[5],em:[6],dr:[7],steps:c=>['Écris le nom d\'une personne qui peut te soutenir.',`Dis-lui ton objectif en une phrase${c.g[0]?' : « '+c.g[0].t+' »':''}.`,'Fixez un point d\'étape par mois.']},
+ {t:'La lettre du 31 décembre',ob:[1,5],ax:[6],steps:c=>[`Imagine le 31 décembre ${CFG.year+1}.`,c.d.ok27?`Écris-toi une lettre qui commence par : « J'ai su que c'était réussi quand ${lc1(c.d.ok27.replace(/^Je /,'je '))}. »`:'Écris-toi une lettre : ce que tu as accompli, ce qui t\'a surpris.',c.mot?`Garde ton mot « ${c.mot} » comme fil conducteur.`:'Choisis un mot comme fil conducteur.','Garde-la dans ton agenda et relis-la chaque trimestre.']},
+ {t:'Le filtre de la comparaison',ob:[5],nj:[2],ax:[4,6],steps:c=>['Repère les moments où tu te compares.','Demande-toi : de quoi ai-je envie, au fond ?',c.vals.length?`Vérifie avec tes valeurs : ${joinFr(c.vals.map(lc1))}.`:'Transforme-le en une action pour toi cette semaine.']},
+ {t:'Le test du dimanche soir',nj:[4,7],ax:[3,6],dr:[0],steps:c=>['Repère ce qui te serre le ventre le dimanche soir.','Pour chaque élément : changer, réduire ou accepter ?','Choisis une action sur ce que tu peux changer.']},
+ {t:'La boussole des valeurs',ax:[6],val:true,steps:c=>c.vals.length?[...c.vals.slice(0,3).map(v=>`Valeur « ${v} » : une action concrète de ce mois qui la respecte.`),'Une chose qui la trahit : laquelle diminuer ?']:['Choisis 3 valeurs essentielles.','Pour chacune, une action concrète de ce mois.']},
+ {t:'La règle du « assez bien »',ob:[5],nj:[3],steps:c=>['Définis ce que serait « assez bien » pour ton geste : 3 fois sur 5 par exemple.','Un jour manqué ne remet rien à zéro : reprends au suivant.','Félicite-toi à chaque fois que tu fais assez bien.']},
+ {t:'La boîte à décisions',dr:[5],ax:[3],steps:c=>['Décide à l\'avance de ce qui n\'a plus besoin de décision : repas du midi, tenue, horaire du sport.','Garde une seule décision importante par jour.',c.d.w27?`Avant chaque décision, demande-toi : est-ce que ça va dans le sens de « ${c.d.w27} » ?`:'Avant chaque décision, demande-toi : est-ce important pour moi ?']},
+ {t:'Le sommeil comme un rendez-vous',ax:[1],dr:[1,4],nj:[5],steps:c=>['Fixe une heure de coucher et mets-la dans ton agenda.','Programme une alarme « début de la descente » 30 minutes avant.','Pose le téléphone hors de la chambre ou en mode avion.',c.g.find(x=>x.ax===1)?`Ton geste : « ${c.g.find(x=>x.ax===1).t} ».`:'Teste 2 semaines et note la différence.']},
+ {t:'Remplacer plutôt que supprimer',steps:c=>c.less.length&&c.more.length?[`Tu veux moins de « ${lc1(c.less[0])} ». Qu'est-ce qui pourrait prendre sa place ?`,`Choisis un petit geste de ta colonne « plus » : « ${lc1(c.more[0])} ».`,'Place-le à l\'endroit exact où le reste se produit d\'habitude.','Teste 2 semaines, puis ajuste.']:['Choisis une chose à diminuer.','Choisis ce que tu feras à la place.','Place ce geste à l\'endroit exact où le reste se produit.'],bonus:(c)=>c.less.length&&c.more.length},
+ {t:'Le rituel de sortie du travail',dr:[0],ax:[3,7],steps:c=>['Choisis un signal de fin de journée (fermer l\'ordinateur, changer de chaussures).','Note les 3 choses à faire demain pour vider ta tête.','Fais 3 respirations lentes ou une marche de 5 minutes.']},
+ {t:'De « je devrais » à « j\'ai besoin de »',em:[5],ax:[7],nj:[7],steps:c=>['Note 3 « je devrais » de la semaine.','Pour chacun, reformule : « J\'ai besoin de… ».','Choisis un besoin à satisfaire cette semaine, même en petit.']}];
+function pickCX(c){
+ const scored=CX.map(e=>{let s=0;const w=W0();
+  if(e.ob&&e.ob.includes(c.d.ob)){s+=3;w.ob=lc1(OB[c.d.ob])}
+  (e.ax||[]).forEach(a=>{if(c.d.pri.includes(a)){s+=2;w.goal.push(lc1(AXL[a]))}else if(c.r[a]<=2){s+=1;w.low.push(lc1(AXL[a])+' ('+c.r[a]+'/5)')}});
+  (e.nj||[]).forEach(i=>{if(c.has.nj(i)){s+=2;w.nj.push(lc1(NEVER[i]))}});
+  (e.dr||[]).forEach(i=>{if(c.has.dr(i)){s+=2;w.drain.push(lc1(DRAIN[i]))}});
+  (e.em||[]).forEach(i=>{if(c.has.em(i)){s+=2;w.em.push(lc1(EMO[i]))}});
+  if(e.val&&c.vals.length){s+=3;w.misc.push('tu as choisi tes valeurs ('+joinFr(c.vals.map(lc1))+')')}
+  if(e.bonus&&e.bonus(c)){s+=4;w.misc.push('tu veux moins de '+lc1(c.less[0])+' et plus de '+lc1(c.more[0]))}
+  return{e,s,w}}).sort((a,b)=>b.s-a.s);
+ return scored.slice(0,3).map(x=>({t:x.e.t,steps:x.e.steps(c),why:whyText(x.w)||'Un exercice de base, utile pour avancer.'}))}
+/* ----- Naturopathie ----- */
+const NX=[
+ {t:'Poser les repas',nt:[5,3],ax:[2],x:c=>`${c.has.nt(5)?'Tu signales des repas sautés ou avalés vite. ':''}Mange assis, sans écran, et mâche lentement : la digestion commence dans la bouche. Commence par 1 repas par jour.`},
+ {t:'Stabiliser l\'énergie',nt:[0,4],ax:[0],x:c=>`${c.has.nt(0)?'Tu parles de coups de fatigue':''}${c.has.nt(4)?(c.has.nt(0)?' et d\'envies de sucre':'Tu parles d\'envies de sucre'):''}. Un petit-déjeuner avec des protéines (œufs, yaourt nature, oléagineux) et des repas réguliers aident à limiter ces variations.`},
+ {t:'Faire le point sur la caféine',nt:[6,1],ax:[1,3],x:c=>`${c.has.nt(6)?'Tu bois beaucoup de café ou de stimulants. ':''}Décaler le dernier café avant 14 h et alterner avec une boisson chaude sans caféine peut apaiser le sommeil et la nervosité.`},
+ {t:'Lumière et régularité',nt:[1,2],ax:[1,0],x:c=>`Prends la lumière du jour dans l'heure qui suit le réveil et garde des horaires de coucher proches d'un jour à l'autre pour caler ton horloge interne${c.has.nt(2)?'. C\'est utile quand on se réveille la nuit':''}.`},
+ {t:'Un soir plus doux',nt:[1,2],dr:[1,4],ax:[1],x:c=>`Dîner léger et pas trop tard, écrans coupés 30 minutes avant le coucher, infusion chaude : un rituel simple pour faciliter l'endormissement. Demande conseil si tu es enceinte ou sous traitement.`},
+ {t:'Les aliments riches en magnésium',nt:[0],bd:[0,1,3],ax:[3,0],x:c=>`${c.bd.length?'Tu signales des tensions ('+joinFr(c.bd.map(lc1))+'). ':''}Légumes verts, légumineuses, oléagineux, céréales complètes, chocolat noir : des aliments souvent utiles quand le stress est élevé.`},
+ {t:'Fibres et hydratation',nt:[3],ax:[2],x:c=>`Des légumes à chaque repas, des fruits entiers et de l'eau tout au long de la journée : un socle simple pour le confort digestif${c.has.nt(3)?', surtout avec les ballonnements que tu signales':''}.`},
+ {t:'Soutenir l\'immunité en douceur',nt:[7],ax:[0,1],x:c=>`Un sommeil suffisant, des légumes colorés, la lumière du jour et du mouvement doux : les bases à poser avant toute autre piste.`},
+ {t:'Bouger après le repas',nt:[3],ax:[2,0],x:c=>`Dix minutes de marche après le repas aident la digestion et l'énergie de l'après-midi.`},
+ {t:'Maux de tête et hydratation',bd:[5],ax:[3],x:c=>`${c.has.bd(5)?'Tu signales une pression ou des maux de tête. ':''}Bois régulièrement, fais des pauses d'écran et note ce qui les précède (sommeil, repas, stress). Consulte si ça revient souvent.`},
+ {t:'Un ventre apaisé',bd:[2],em:[1],ax:[2,3],x:c=>`${c.has.bd(2)?'Tu sens le stress dans le ventre'+(c.has.em(1)?' et tu cites l\'anxiété':'')+'. ':''}Chaleur sur le ventre, repas calmes et respiration abdominale (la main sur le ventre) l'apaisent souvent.`},
+ {t:'Un carnet énergie et repas sur 7 jours',ax:[0,2],nt:[0,3,4,5],x:c=>`Note 3 repas par jour et ton énergie 2 heures plus tard, ainsi que ton sommeil. En une semaine, tu verras des liens personnels : c'est un excellent point de départ pour une consultation.`}];
+function pickNX(c){
+ const scored=NX.map(e=>{let s=0;const w=W0();
+  (e.nt||[]).forEach(i=>{if(c.has.nt(i)){s+=3;w.nt.push(lc1(NAT[i]))}});
+  (e.bd||[]).forEach(i=>{if(c.has.bd(i)){s+=3;w.zone.push(lc1(BODY[i]))}});
+  (e.em||[]).forEach(i=>{if(c.has.em(i)){s+=1;w.em.push(lc1(EMO[i]))}});
+  (e.dr||[]).forEach(i=>{if(c.has.dr(i)){s+=2;w.drain.push(lc1(DRAIN[i]))}});
+  (e.ax||[]).forEach(a=>{if(c.r[a]<=2){s+=2;w.low.push(lc1(AXL[a])+' ('+c.r[a]+'/5)')}else if(c.r[a]===3)s+=1});
+  return{e,s,w}}).filter(x=>x.s>=2).sort((a,b)=>b.s-a.s);
+ return scored.slice(0,4).map(x=>({t:x.e.t,body:x.e.x(c),why:whyText(x.w)||''}))}
+/* ----- Plan sur 12 mois, axe par axe ----- */
+const AXP=[
+ ['Repère les moments de la journée où ton énergie baisse.','Place une activité qui te recharge à chaque début d\'après-midi.','Compare ton énergie à celle du début : que garder ?','Fête ce qui a bougé et choisis la suite.'],
+ ['Fixe une heure de coucher et un rituel de descente.','Tiens ton horaire 5 soirs sur 7.','Ajuste selon ce que tu observes (dîner, écrans, lumière).','Fais le point : nuits plus calmes ? Garde le rituel.'],
+ ['Pose 1 repas par jour assis, sans écran.','Passe à 2 repas posés et note ton confort digestif.','Ajuste (fibres, hydratation, rythme) selon ton carnet.','Fais le bilan et garde ce qui t\'a fait du bien.'],
+ ['Apprends une respiration et fais-la chaque jour.','Utilise-la dans les moments de tension repérés.','Allège une source de charge mentale.','Mesure : ton calme monte-t-il ? Choisis la suite.'],
+ ['Nomme ton émotion une fois par jour.','Ajoute un moment d\'écriture ou de scan corporel.','Repère ce qui déclenche tes débordements et prépare une réponse.','Relis ton parcours émotionnel et célèbre ce qui s\'est apaisé.'],
+ ['Contacte une personne qui te fait du bien chaque semaine.','Pose une limite avec douceur à un endroit précis.','Fais le tri : ce qui nourrit, ce qui coûte.','Remercie une personne qui t\'a soutenu et fixe la suite.'],
+ ['Relis tes valeurs et choisis ta priorité du mois.','Retire une tâche qui n\'a plus de sens.','Fais un point « sens » : ce qui me plaît, ce qui m\'épuise.','Écris ta lettre du 31 décembre et fête le chemin.'],
+ ['Bloque 30 minutes pour toi dans ton agenda chaque semaine.','Garde ce rendez-vous même quand c\'est chargé.','Teste une activité plaisir sans objectif.','Mesure l\'effet sur ton énergie et ta bonne humeur.']];
+const QN=['Mois 1 à 3 · Semer','Mois 4 à 6 · Installer','Mois 7 à 9 · Ajuster','Mois 10 à 12 · Célébrer'];
+const QI=['Commence petit : l\'objectif est que ce soit facile, pas parfait.','Passe à la version complète de tes gestes et garde ta revue du dimanche.','Point d\'étape : que garder, alléger, remplacer ?','Refais ce bilan, compare ta toile d\'araignée et fête ce qui a bougé.'];
+function planCards(c){return QN.map((q,k)=>({t:q,body:QI[k]+(k===0&&c.mot?' Ton mot : « '+c.mot+' ».':''),steps:c.g.map(x=>`${AXL[x.ax]} : ${AXP[x.ax][k]}${k===0&&x.t?' (ton geste : « '+x.t+' »)':''}`)}))}
 /* ===== PDF : pages A4 dessinées puis assemblées en PDF ===== */
 function drawPdfPages(d){
  const B=recapBlocks(d),cvs={b:drawBilan(d),p:drawPM(d),o:drawObj(d)};
@@ -306,8 +456,10 @@ function engagement(d){const g=d.pri.map((p,i)=>gesteOf(d,i)).filter(Boolean),v=
  let t=g.length?"Cette année, je m'engage à : "+low1(g[0])+(g[1]?", puis "+low1(g[1]):'')+'.':"Cette année, je m'engage à prendre soin de moi, un geste à la fois.";
  if(v.length)t+=' Parce que '+v.join(', ')+(v.length>1?' comptent':' compte')+' pour moi.';return t}
 function recapBlocks(d){const L=labels(d),a=analyse(d),B=[];
- const sp=pickSophro(d),co=pickCoach(d),na=pickNat(d),never=sel(d.nj,NEVER).concat(d.njt?[d.njt]:[]);
+ const C=ctx(d),sp=pickSX(C),co=pickCX(C),na=pickNX(C),ins=insights(C),never=sel(d.nj,NEVER).concat(d.njt?[d.njt]:[]);
  B.push({t:'hero',k:L.pk,title:d.n?'Le bilan de '+d.n:'Ton bilan',sub:d.w?'Mon année en un mot : « '+d.w+' »':''});
+ B.push({t:'p',x:heroText(C)});
+ if(ins.length){B.push({t:'h2',x:'Ce que je remarque chez toi'});ins.forEach(x=>B.push({t:'card',c:'b',title:'À retenir',body:x}))}
  B.push({t:'h2',x:'1. Ton état des lieux'},{t:'img',k:'b',alt:'Toile d\'araignée de ton état des lieux'},{t:'bars'});
  a.hi.forEach(h=>B.push({t:'card',c:'g',title:AXL[h.i]+' · '+h.v+'/5',body:READ[AX[h.i].k][lvl(h.v)]}));
  a.lo.forEach(h=>B.push({t:'card',c:'p',title:AXL[h.i]+' · '+h.v+'/5',body:READ[AX[h.i].k][lvl(h.v)]}));
@@ -322,12 +474,12 @@ function recapBlocks(d){const L=labels(d),a=analyse(d),B=[];
  B.push({t:'h2',x:'3. Ta boussole'},{t:'img',k:'p',alt:'Ce que je laisse, ce que j\'invite'});
  if(sel(d.val,VAL).length)B.push({t:'card',c:'b',title:'Tes valeurs : '+sel(d.val,VAL).join(', '),body:'Avant chaque grande décision de l\'année, demande-toi : est-ce que ça respecte ces valeurs ?'});
  if(d.kp||d.lc)B.push({t:'card',c:'w',title:'Garder, lâcher',body:(d.kp?'Je garde : '+d.kp+'. ':'')+(d.lc?'Je lâche : '+d.lc+'.':'')});
- if(sel(d.less,LESS).length||never.length)B.push({t:'card',c:'a',title:'Pour moins de '+low1((sel(d.less,LESS)[0]||never[0])),body:'Choisis une seule chose à diminuer ce mois-ci, et remplace-la par quelque chose de ta colonne « plus ». On ne supprime bien que ce qu\'on remplace.'});
+ if(sel(d.less,LESS).length||never.length)B.push({t:'card',c:'a',title:'Pour moins de '+low1((sel(d.less,LESS)[0]||never[0])).replace(/^(le|la|les|l'|un|une) /i,''),body:'Choisis une seule chose à diminuer ce mois-ci, et remplace-la par quelque chose de ta colonne « plus ». On ne supprime bien que ce qu\'on remplace.'});
  B.push({t:'h2',x:'4. Tes exercices de sophrologie'},{t:'p',x:'À faire selon ton temps ('+(['5 minutes','10 minutes','20 minutes'][d.tm]||'ton temps disponible')+' par jour).',mut:1});
- sp.forEach(e=>B.push({t:'card',c:'w',title:e.t,tag:e.min+' min',steps:e.steps}));
- B.push({t:'h2',x:'5. Tes exercices de coaching'});co.forEach(e=>B.push({t:'card',c:'w',title:e.t,steps:e.steps}));
+ sp.forEach(e=>B.push({t:'card',c:'w',title:e.t,tag:e.min+' min',body:e.why,steps:e.steps}));
+ B.push({t:'h2',x:'5. Tes exercices de coaching'});co.forEach(e=>B.push({t:'card',c:'w',title:e.t,body:e.why,steps:e.steps}));
  B.push({t:'h2',x:'6. Quelques pistes de naturopathie'});
- if(na.length)na.forEach(e=>B.push({t:'card',c:'w',title:e.t,body:e.x}));else B.push({t:'p',x:'Ton bilan ne fait pas ressortir de signal particulier. Garde tes repères actuels.'});
+ if(na.length)na.forEach(e=>B.push({t:'card',c:'w',title:e.t,body:e.body+' '+e.why}));else B.push({t:'p',x:'Ton bilan ne fait pas ressortir de signal particulier. Garde tes repères actuels.'});
  B.push({t:'p',x:NATDISC,mut:1,s:1});
  B.push({t:'h2',x:'7. '+L.nt},{t:'img',k:'o',alt:'Toile d\'araignée : aujourd\'hui et objectif'});
  a.gaps.forEach(g=>B.push({t:'item',lead:AXL[g.a]+' : '+g.cur+'/5 → '+g.tg+'/5',rest:g.gap>=2?'Écart ambitieux : vise d\'abord +1, puis consolide avant de monter encore.':g.gap<=0?'À maintenir : protège ce qui fonctionne.':'Écart réaliste : un geste régulier suffit.'}));
@@ -335,11 +487,7 @@ function recapBlocks(d){const L=labels(d),a=analyse(d),B=[];
  if(d.ok27)B.push({t:'card',c:'g',title:'Je saurai que c\'est réussi quand…',body:'« '+d.ok27+' »'});
  if(d.ob>=0)B.push({t:'card',c:'a',title:'Ton obstacle : '+OB[d.ob].toLowerCase(),body:OBTIP[d.ob]});
  B.push({t:'h2',x:'8. Ton plan sur 12 mois'});
- const gl=d.pri.map((p,i)=>AXL[p]+' : '+low1(gesteOf(d,i)||'un geste à choisir')),big=a.gaps[0];
- B.push({t:'card',c:'w',title:'Mois 1 à 3 · Semer',body:'Commence par la version de 2 minutes de chaque geste. L\'objectif : que ce soit facile, pas parfait. '+gl.join(' · ')+'.'});
- B.push({t:'card',c:'w',title:'Mois 4 à 6 · Installer',body:'Passe à la version complète. Chaque dimanche, 10 minutes de revue : ce qui a marché, ce qui coince, ta priorité de la semaine.'});
- B.push({t:'card',c:'w',title:'Mois 7 à 9 · Ajuster',body:'Point d\'étape : que garder, alléger, remplacer ? '+(big?'Relis ton objectif sur '+AXL[big.a]+' ('+big.cur+' → '+big.tg+').':'')});
- B.push({t:'card',c:'w',title:'Mois 10 à 12 · Célébrer',body:'Refais ce bilan, compare ta toile d\'araignée à celle d\'aujourd\'hui et fête ce qui a bougé. Puis pose la suite.'});
+ planCards(C).forEach(k=>B.push({t:'card',c:'w',title:k.t,body:k.body,steps:k.steps}));
  B.push({t:'note',x:'Mon engagement. '+engagement(d)});
  B.push({t:'h2',x:'9. Pour aller plus loin'});
  if(a.cta.explorer)B.push({t:'card',c:'b',tag:'Pour toi',title:'Explorer ton fonctionnement',body:'Des phrases sur l\'intensité, la pensée en arborescence ou le décalage te ressemblent. Mon exploration de fonctionnement compatible HPI / neuroatypie peut t\'aider à te comprendre. Ce n\'est ni un test de QI, ni un avis médical, ni un diagnostic. '+CFG.prixExplorer+' Écris-moi « '+CFG.kw.explorer+' ».'});
